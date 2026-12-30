@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Gem ผู้ช่วยครูปฐมวัย อนุบาล 1–3 (ฉบับปรับปรุง)</title>
+<meta name="description" content="เครื่องมือสร้าง Prompt สำหรับครูปฐมวัย อ้างอิงหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#6b1f7d;
+  --primary-light:#f5edf8;
+  --primary-mid:#a84bc1;
+  --accent:#b35c00;
+  --accent-light:#fdf3e7;
+  --success:#166b3a;
+  --success-light:#e8f8ee;
+  --danger:#a32b1f;
+  --danger-light:#fceceb;
+  --warning:#8a6d00;
+  --warning-light:#fdf8e3;
+  --teal:#0b6564;
+  --teal-light:#e6f4f4;
+  --gray-50:#f8f9fa;
+  --gray-100:#f1f3f5;
+  --gray-200:#e6e9ec;
+  --gray-300:#d5dade;
+  --gray-500:#6c757d;
+  --gray-700:#41484f;
+  --gray-900:#1c2024;
+  --radius:12px;--radius-sm:8px;
+  --shadow:0 2px 12px rgba(0,0,0,.08);
+  --shadow-sm:0 1px 4px rgba(0,0,0,.06);
+  --focus:#0b57d0;
+
+  /* type scale — ยกฐานขึ้นทั้งระบบเพื่อรองรับสระ-วรรณยุกต์ซ้อนของภาษาไทย */
+  --fs-xs:12.5px;
+  --fs-sm:13.5px;
+  --fs-base:15px;
+  --fs-md:16px;
+  --fs-lg:18px;
+  --fs-xl:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{
+  font-family:'Sarabun',system-ui,sans-serif;
+  background:#f4eff7;color:var(--gray-900);
+  font-size:var(--fs-base);line-height:1.7;min-height:100vh;
+}
+.page-wrap{max-width:880px;margin:0 auto;padding:24px 16px 60px}
+
+/* ---------- Accessibility utilities ---------- */
+.visually-hidden{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.skip-link{
+  position:absolute;left:-9999px;top:8px;background:var(--primary);color:#fff;
+  padding:10px 16px;border-radius:var(--radius-sm);z-index:100;font-size:var(--fs-sm)
+}
+.skip-link:focus{left:16px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:linear-gradient(135deg,#034e00 0%,#056f00 55%,#0a8f04 100%);
+  border-radius:16px;padding:26px 28px 22px;margin-bottom:20px;color:#fff;
+  position:relative;overflow:hidden
+}
+.hero::before{content:'';position:absolute;right:-20px;bottom:-40px;width:200px;height:200px;background:rgba(255,255,255,.06);border-radius:50%}
+.hero-row{display:flex;align-items:flex-start;gap:14px;position:relative}
+.hero-icon-wrap{background:rgba(255,255,255,.2);border-radius:12px;padding:10px 12px;font-size:28px;flex-shrink:0;line-height:1}
+.hero-edition{font-weight:400;opacity:.88;white-space:nowrap}
+.hero-title{font-family:'Prompt',sans-serif;font-size:var(--fs-xl);font-weight:600;margin-bottom:4px;line-height:1.35}
+.hero-sub{font-size:var(--fs-sm);opacity:.92;line-height:1.6}
+.hero-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hero-badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:4px 12px;font-size:var(--fs-xs)}
+
+/* ---------- Vocabulary alert ---------- */
+.ek-alert{background:#fdf8e3;border:1.5px solid #e0c25a;border-radius:var(--radius);padding:16px 18px;margin-bottom:18px}
+.ek-alert-title{font-weight:600;font-size:var(--fs-sm);margin-bottom:10px;color:#6b4e00;display:flex;align-items:center;gap:7px}
+.ek-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ek-correct{background:var(--success-light);border:1px solid #a9dfbf;border-radius:var(--radius-sm);padding:10px 12px}
+.ek-wrong{background:var(--danger-light);border:1px solid #f0b5b0;border-radius:var(--radius-sm);padding:10px 12px}
+.ek-label{font-size:var(--fs-xs);font-weight:700;margin-bottom:6px}
+.ek-label-ok{color:var(--success)}
+.ek-label-no{color:var(--danger)}
+.ek-item{font-size:var(--fs-sm);margin-bottom:3px;line-height:1.55}
+.ek-note{font-size:var(--fs-xs);color:var(--gray-700);margin-top:10px;line-height:1.6;padding-top:9px;border-top:1px dashed #d8c68a}
+
+/* ---------- Tab groups ---------- */
+.tab-nav{margin-bottom:18px}
+.tab-group{margin-bottom:8px}
+.tab-group-label{
+  font-size:var(--fs-xs);font-weight:700;color:var(--gray-500);
+  letter-spacing:.04em;margin:0 0 5px 3px;text-transform:none
+}
+.tablist{display:flex;gap:6px;flex-wrap:wrap;background:var(--gray-100);padding:6px;border-radius:var(--radius)}
+.tab-btn{
+  background:transparent;border:none;border-radius:var(--radius-sm);
+  padding:9px 13px;font-size:var(--fs-sm);cursor:pointer;color:var(--gray-700);
+  font-family:'Sarabun',sans-serif;transition:background .15s,color .15s;white-space:nowrap
+}
+.tab-btn:hover{background:var(--gray-200);color:var(--gray-900)}
+.tab-btn[aria-selected="true"]{background:#fff;color:var(--primary);font-weight:600;box-shadow:var(--shadow-sm)}
+.section[hidden]{display:none}
+.section{animation:fade .18s ease-out}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+
+/* ---------- Cards ---------- */
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);padding:20px 22px;margin-bottom:16px}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid var(--gray-100);flex-wrap:wrap}
+.card-icon{width:36px;height:36px;border-radius:9px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.card-title{font-family:'Prompt',sans-serif;font-size:var(--fs-md);font-weight:500;color:var(--primary)}
+.badge{display:inline-block;font-size:var(--fs-xs);padding:3px 9px;border-radius:20px;margin-left:6px;font-weight:500;vertical-align:middle}
+.badge-purple{background:var(--primary-light);color:var(--primary)}
+.badge-green{background:var(--success-light);color:var(--success)}
+.badge-red{background:var(--danger-light);color:var(--danger)}
+.badge-teal{background:var(--teal-light);color:var(--teal)}
+
+/* ---------- Info box ---------- */
+.info-box{border-radius:var(--radius-sm);padding:13px 16px;font-size:var(--fs-sm);margin-bottom:16px;border-left:4px solid;line-height:1.65}
+.info-purple{background:var(--primary-light);border-color:var(--primary);color:#4d1259}
+.info-teal{background:var(--teal-light);border-color:var(--teal);color:#08504f}
+.info-orange{background:var(--accent-light);border-color:var(--accent);color:#6d3800}
+
+/* ---------- Form ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field-row{display:flex;flex-direction:column;gap:5px;margin-bottom:4px}
+.field-label{font-size:var(--fs-sm);color:var(--gray-700);font-weight:500}
+.field-select,.field-input{
+  width:100%;padding:9px 12px;font-size:var(--fs-sm);border-radius:var(--radius-sm);
+  border:1.5px solid var(--gray-300);background:var(--gray-50);color:var(--gray-900);
+  font-family:'Sarabun',sans-serif;transition:border-color .15s,background .15s;
+  /* ต้องมี line-height ชัดเจน: Chromium ตัดส่วนบนของข้อความใน input ตามความสูงบรรทัด
+     วรรณยุกต์ที่ซ้อนเหนือสระอำ เช่น น้ำ ค้ำ จะหายไปถ้าใช้ค่าปริยาย */
+  line-height:1.9;min-height:42px
+}
+.field-select:focus,.field-input:focus{border-color:var(--primary-mid);background:#fff}
+.field-input::placeholder{color:#8a9199}
+
+/* ---------- Buttons ---------- */
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 10px}
+.btn{
+  border:1.5px solid var(--gray-300);background:#fff;border-radius:var(--radius-sm);
+  padding:9px 17px;font-size:var(--fs-sm);cursor:pointer;color:var(--gray-700);
+  display:inline-flex;align-items:center;gap:6px;font-family:'Sarabun',sans-serif;
+  transition:border-color .15s,color .15s,background .15s;font-weight:500
+}
+.btn:hover{border-color:var(--primary-mid);color:var(--primary);background:var(--primary-light)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-mid);border-color:var(--primary-mid);color:#fff}
+
+/* ---------- Prompt box ---------- */
+.prompt-box{
+  background:var(--gray-50);border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);
+  padding:15px 17px;font-size:var(--fs-sm);color:var(--gray-900);line-height:1.85;
+  white-space:pre-wrap;margin-bottom:10px;min-height:90px;font-family:'Sarabun',sans-serif
+}
+.prompt-placeholder{color:var(--gray-500);font-style:italic}
+.live-note{font-size:var(--fs-sm);color:var(--success);font-weight:600;padding:4px 0;min-height:1.5em}
+
+/* ---------- Activity cards ---------- */
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.act-card{border-radius:var(--radius-sm);padding:13px 15px;border:1px solid}
+.act-music{background:#fff7ed;border-color:#e09a56}
+.act-exp{background:#eff6ff;border-color:#6090d0}
+.act-art{background:#fff0f7;border-color:#cf5f9e}
+.act-play{background:#eefaee;border-color:#5aa85a}
+.act-outdoor{background:#fdfaec;border-color:#b89b52}
+.act-game{background:#f7f0fd;border-color:#8f5cbd}
+.act-title{font-size:var(--fs-sm);font-weight:600;margin-bottom:5px;line-height:1.5}
+.act-desc{font-size:var(--fs-sm);color:var(--gray-700);line-height:1.6}
+.act-link{font-size:var(--fs-xs);margin-top:6px;font-weight:600}
+
+/* ---------- 4 domains ---------- */
+.domain-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.domain-card{border-radius:var(--radius-sm);padding:13px 15px}
+.d1{background:#fff0f0;border:1px solid #e59a9a}
+.d2{background:#fff7ed;border:1px solid #e0b177}
+.d3{background:#eff6ff;border:1px solid #7aa8dd}
+.d4{background:#f7f0fd;border:1px solid #a97dd8}
+.domain-num{font-weight:700;font-size:var(--fs-xs);margin-bottom:3px}
+.domain-name{font-weight:600;font-size:var(--fs-md);margin-bottom:5px;line-height:1.4}
+.domain-desc{font-size:var(--fs-sm);color:var(--gray-700);line-height:1.6}
+
+/* ---------- Tables ---------- */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.data-table,.week-table,.cmp-table{width:100%;border-collapse:collapse;font-size:var(--fs-sm);min-width:520px}
+.data-table th{text-align:left;font-size:var(--fs-xs);font-weight:700;color:var(--gray-700);padding:9px 11px;border-bottom:2px solid var(--gray-200);background:var(--gray-50)}
+.data-table td{padding:9px 11px;border-bottom:1px solid var(--gray-100);vertical-align:top;line-height:1.6}
+.data-table tr:last-child td{border-bottom:none}
+.correct{color:var(--success);font-weight:600}
+.avoid{color:var(--danger)}
+.meaning{font-size:var(--fs-xs);color:var(--gray-500)}
+
+.week-table th{background:var(--primary-light);font-size:var(--fs-xs);font-weight:700;color:var(--primary);padding:9px 11px;text-align:left;border-bottom:1.5px solid var(--primary-mid)}
+.week-table td{padding:10px 11px;border-bottom:1px solid var(--gray-100);vertical-align:top;line-height:1.6}
+.week-table tr:last-child td{border-bottom:none}
+.day-label{font-weight:700;color:var(--primary);white-space:nowrap}
+
+.cmp-table th{font-size:var(--fs-xs);font-weight:700;padding:9px 11px;text-align:left;border-bottom:2px solid var(--gray-200)}
+.cmp-table th:nth-child(2){background:#eaf0fa;color:#173a72}
+.cmp-table th:nth-child(3){background:var(--primary-light);color:var(--primary)}
+.cmp-table td{padding:9px 11px;border-bottom:1px solid var(--gray-100);vertical-align:top;line-height:1.6}
+.cmp-table tr:last-child td{border-bottom:none}
+.cmp-table .new{color:var(--primary);font-weight:500}
+.cmp-table .old{color:var(--gray-700)}
+
+/* ---------- Checklist ---------- */
+.checklist{list-style:none;padding:0}
+.checklist li{border-bottom:1px solid var(--gray-100)}
+.checklist li:last-child{border-bottom:none}
+.chk-btn{
+  display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
+  background:none;border:none;padding:11px 2px;cursor:pointer;
+  font-family:'Sarabun',sans-serif;font-size:var(--fs-sm);color:var(--gray-900);
+  line-height:1.65;border-radius:var(--radius-sm)
+}
+.chk-btn:hover{background:var(--gray-50)}
+.chk-box{
+  width:20px;height:20px;border:2px solid var(--gray-300);border-radius:5px;flex-shrink:0;
+  margin-top:2px;display:flex;align-items:center;justify-content:center;
+  transition:background .15s,border-color .15s;background:#fff
+}
+.chk-btn[aria-checked="true"] .chk-box{background:var(--success);border-color:var(--success)}
+.chk-btn[aria-checked="true"] .chk-box::after{content:'✓';color:#fff;font-size:13px;font-weight:700}
+.chk-btn[aria-checked="true"] .chk-text{color:var(--gray-500);text-decoration:line-through;text-decoration-color:var(--gray-300)}
+.chk-progress{margin-top:12px;font-size:var(--fs-sm);color:var(--gray-700);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.progress-track{flex:1;min-width:140px;height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;background:var(--success);width:0%;transition:width .25s}
+
+/* ---------- FAQ ---------- */
+.faq-item{margin-bottom:9px;border-radius:var(--radius-sm);border:1px solid var(--gray-200);overflow:hidden}
+.faq-q{font-size:var(--fs-sm);font-weight:600;color:var(--danger);padding:11px 15px;background:var(--danger-light);display:flex;gap:8px;align-items:flex-start;line-height:1.6}
+.faq-a{font-size:var(--fs-sm);color:var(--gray-700);padding:12px 15px;line-height:1.8;background:#fff}
+
+/* ---------- Tips / tools ---------- */
+.tip-list{list-style:none;padding:0}
+.tip-list li{font-size:var(--fs-sm);color:var(--gray-700);padding:10px 0;border-bottom:1px solid var(--gray-100);display:flex;gap:10px;align-items:flex-start;line-height:1.65}
+.tip-list li:last-child{border-bottom:none}
+.tool-item{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-bottom:1px solid var(--gray-100)}
+.tool-item:last-child{border-bottom:none}
+.tool-dot{width:8px;height:8px;border-radius:50%;background:var(--primary-mid);flex-shrink:0;margin-top:8px}
+.tool-name{font-size:var(--fs-sm);font-weight:600}
+.tool-desc{font-size:var(--fs-sm);color:var(--gray-700);line-height:1.6}
+
+/* ---------- Quick reference cards ---------- */
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick-card{
+  background:var(--gray-50);border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);
+  padding:13px 14px;cursor:pointer;transition:background .15s,border-color .15s;
+  text-align:left;font-family:'Sarabun',sans-serif;width:100%
+}
+.quick-card:hover{background:var(--primary-light);border-color:var(--primary-mid)}
+.quick-card-title{display:block;font-size:var(--fs-sm);font-weight:600;color:var(--primary);margin-bottom:3px}
+.quick-card-sub{display:block;font-size:var(--fs-xs);color:var(--gray-500);line-height:1.5}
+
+/* ---------- Image layer (media tab) ---------- */
+[hidden]{display:none!important}
+.img-opt{margin-top:16px;border:1.5px dashed var(--gray-300);border-radius:var(--radius-sm);padding:13px 15px;background:#fcfbfd;transition:background .15s,border-color .15s}
+.img-opt.on{border-style:solid;border-color:var(--teal);background:var(--teal-light)}
+.toggle{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:var(--fs-sm);font-weight:600;color:var(--gray-900);position:relative}
+.toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.toggle-track{width:42px;height:24px;border-radius:12px;background:var(--gray-300);position:relative;transition:background .15s;flex-shrink:0}
+.toggle-thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.toggle input:checked + .toggle-track{background:var(--teal)}
+.toggle input:checked + .toggle-track .toggle-thumb{transform:translateX(18px)}
+.toggle input:focus-visible + .toggle-track{outline:3px solid var(--focus);outline-offset:2px}
+.img-opt-hint{font-size:var(--fs-xs);color:var(--gray-700);margin-top:7px;line-height:1.65}
+.img-fields{margin-top:12px}
+.field-hint{font-weight:400;color:var(--gray-500);font-size:var(--fs-xs)}
+.step-label{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);font-weight:600;color:var(--gray-900);margin:4px 0 8px;flex-wrap:wrap}
+.step-num{width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:var(--fs-xs);font-weight:700;flex-shrink:0}
+.img-block{margin-top:20px;padding-top:18px;border-top:1.5px dashed var(--gray-300)}
+.img-block .step-num{background:var(--teal)}
+.prompt-box-img{border-color:#a6d6d5;background:#f5fbfb}
+.flow-title{font-size:var(--fs-sm);font-weight:700;color:var(--teal);margin:14px 0 6px}
+.flow-note{padding:12px 16px 12px 36px;background:var(--teal-light);border-radius:var(--radius-sm);font-size:var(--fs-sm);color:#08504f;line-height:1.75}
+.flow-note li{margin-bottom:5px}
+.flow-note li:last-child{margin-bottom:0}
+.img-warn{margin-top:14px;border:1px solid #f0b5b0;background:#fff8f7;border-radius:var(--radius-sm);padding:12px 15px 6px}
+.img-warn-title{font-size:var(--fs-sm);font-weight:700;color:var(--danger);margin-bottom:2px}
+.img-warn .tip-list li{padding:8px 0;border-bottom-color:#f6dcd9}
+
+/* ---------- Source note ---------- */
+.source-note{
+  font-size:var(--fs-xs);color:var(--gray-500);line-height:1.7;
+  background:var(--gray-50);border-left:3px solid var(--gray-300);
+  padding:10px 13px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-top:14px
+}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);
+  background:var(--gray-900);color:#fff;padding:12px 22px;border-radius:24px;
+  font-size:var(--fs-sm);box-shadow:0 6px 24px rgba(0,0,0,.22);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:200;max-width:90vw
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- Footer ---------- */
+.manual-wrap{display:flex;justify-content:center}
+.manual-link{
+  display:inline-flex;align-items:center;gap:12px;text-decoration:none;text-align:left;
+  background:#fff;border:1.5px solid #9cc79a;border-radius:14px;padding:10px 16px 10px 10px;
+  margin-bottom:18px;color:var(--gray-900);box-shadow:var(--shadow-sm);
+  transition:border-color .15s,box-shadow .15s,transform .15s
+}
+.manual-link:hover{border-color:#056f00;box-shadow:0 4px 14px rgba(5,111,0,.15);transform:translateY(-1px)}
+.manual-logo{
+  width:42px;height:42px;border-radius:10px;flex-shrink:0;color:#fff;
+  background:linear-gradient(135deg,#034e00 0%,#056f00 55%,#0a8f04 100%);
+  display:inline-flex;align-items:center;justify-content:center
+}
+.manual-text{display:flex;flex-direction:column;line-height:1.4}
+.manual-title{font-family:'Prompt',sans-serif;font-weight:500;font-size:var(--fs-md);color:#034e00}
+.manual-sub{font-size:var(--fs-xs);color:var(--gray-500)}
+.manual-arrow{color:#056f00;display:inline-flex;margin-left:4px}
+.footer-edition{white-space:nowrap}
+.footer{text-align:center;color:var(--gray-500);font-size:var(--fs-xs);padding-top:30px;border-top:1px solid var(--gray-200);margin-top:14px;line-height:1.9}
+
+/* ---------- Responsive ---------- */
+@media(max-width:640px){
+  .grid2,.quick-grid,.domain-grid,.act-grid,.ek-grid{grid-template-columns:1fr}
+  .page-wrap{padding:16px 12px 48px}
+  .card{padding:16px 15px}
+  .hero{padding:20px 18px}
+  .tab-btn{padding:8px 11px}
+}
+
+/* ---------- Print ---------- */
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:11pt;line-height:1.55}
+  .page-wrap{max-width:100%;padding:0}
+  .skip-link,.tab-nav,.btn-row,.live-note,.toast,.chk-progress{display:none!important}
+  .section[hidden]{display:block!important}
+  .section{animation:none;page-break-before:always}
+  .section:first-of-type{page-break-before:auto}
+  .hero{background:#fff!important;color:#000;border:2px solid #056f00;border-radius:0}
+  .hero::before{display:none}
+  .hero-badge{border-color:#056f00;color:#056f00;background:#fff}
+  .card{break-inside:avoid;box-shadow:none;border:1px solid #bbb}
+  .prompt-box{border:1px dashed #999;background:#fafafa}
+  .data-table,.week-table,.cmp-table{min-width:0;font-size:9.5pt}
+  .table-scroll{overflow:visible}
+  .chk-box{border-color:#666}
+  a[href]::after{content:" (" attr(href) ")";font-size:8pt;color:#555}
+  .footer{page-break-before:avoid}
+  .manual-link{box-shadow:none;border-color:#999}
+  .manual-arrow{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+<div class="page-wrap">
+
+  <header class="hero">
+    <div class="hero-row">
+      <div class="hero-icon-wrap" aria-hidden="true">🌱</div>
+      <div>
+        <h1 class="hero-title">Gem ผู้ช่วยครูปฐมวัย อนุบาล 1–3 <span class="hero-edition">(ฉบับปรับปรุง)</span></h1>
+        <p class="hero-sub">เครื่องมือสร้าง Prompt สำหรับงานเอกสารและสื่อการจัดประสบการณ์ · อ้างอิงหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568</p>
+        <div class="hero-badges">
+          <span class="hero-badge">ความสามารถผู้เรียน 4 ด้าน</span>
+          <span class="hero-badge">กิจกรรมหลัก 6 กิจกรรม</span>
+          <span class="hero-badge">แนวคิดฐานสมรรถนะ</span>
+          <span class="hero-badge">ประเมินด้วยการสังเกต</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Vocabulary reference -->
+  <section class="ek-alert" aria-labelledby="vocab-head">
+    <h2 class="ek-alert-title" id="vocab-head"><span aria-hidden="true">📌</span> คำศัพท์สำคัญ — ปฐมวัยใช้ชุดคำเฉพาะที่ต่างจากระดับประถม</h2>
+    <div class="ek-grid">
+      <div class="ek-correct">
+        <p class="ek-label ek-label-ok">คำที่หลักสูตร พ.ศ. 2568 ใช้</p>
+        <p class="ek-item">แผนการจัดประสบการณ์</p>
+        <p class="ek-item">ความสามารถผู้เรียน 4 ด้าน</p>
+        <p class="ek-item">ตัวบ่งชี้ความสามารถ</p>
+        <p class="ek-item">ประสบการณ์สำคัญ / สาระที่ควรรู้</p>
+        <p class="ek-item">การประเมินพัฒนาการด้วยการสังเกต</p>
+        <p class="ek-item">กิจกรรมหลัก 6 กิจกรรม</p>
+      </div>
+      <div class="ek-wrong">
+        <p class="ek-label ek-label-no">คำที่ควรหลีกเลี่ยง</p>
+        <p class="ek-item">แผนการสอน / แผนการเรียนการสอน</p>
+        <p class="ek-item">มาตรฐานคุณลักษณะที่พึงประสงค์ 12 มาตรฐาน</p>
+        <p class="ek-item">สภาพที่พึงประสงค์</p>
+        <p class="ek-item">สาระการเรียนรู้ / บทเรียน</p>
+        <p class="ek-item">การทดสอบ / ข้อสอบ / การสอบ</p>
+        <p class="ek-item">คาบเรียน / รายวิชา / วิชา</p>
+      </div>
+    </div>
+    <p class="ek-note">
+      คำในคอลัมน์ขวาส่วนใหญ่เป็นศัพท์ของหลักสูตร พ.ศ. 2560 หรือศัพท์ระดับประถมศึกษา ซึ่งยังพบใช้ปะปนในเอกสารจำนวนมาก
+      คอลัมน์ซ้ายคือคำที่สอดคล้องกับหลักสูตรฉบับปัจจุบัน ก่อนใช้อ้างอิงในเอกสารราชการ
+      โปรดตรวจสอบถ้อยคำกับคู่มือหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568 ของ สพฐ. ฉบับที่สถานศึกษาถือใช้
+    </p>
+  </section>
+
+  <!-- Tab navigation, grouped into 3 clusters -->
+  <nav class="tab-nav" aria-label="หมวดเครื่องมือ">
+    <div class="tab-group">
+      <p class="tab-group-label" id="grp-create">สร้างงาน</p>
+      <div class="tablist" role="tablist" aria-labelledby="grp-create">
+        <button class="tab-btn" role="tab" id="tab-plan" aria-controls="panel-plan" aria-selected="true" tabindex="0"><span aria-hidden="true">📋</span> แผนการจัดประสบการณ์</button>
+        <button class="tab-btn" role="tab" id="tab-media" aria-controls="panel-media" aria-selected="false" tabindex="-1"><span aria-hidden="true">🎭</span> สื่อ นิทาน เกม</button>
+        <button class="tab-btn" role="tab" id="tab-assess" aria-controls="panel-assess" aria-selected="false" tabindex="-1"><span aria-hidden="true">📊</span> ประเมินพัฒนาการ</button>
+      </div>
+    </div>
+    <div class="tab-group">
+      <p class="tab-group-label" id="grp-ref">อ้างอิงหลักสูตร</p>
+      <div class="tablist" role="tablist" aria-labelledby="grp-ref">
+        <button class="tab-btn" role="tab" id="tab-domains" aria-controls="panel-domains" aria-selected="false" tabindex="-1"><span aria-hidden="true">🌟</span> ความสามารถ 4 ด้าน</button>
+        <button class="tab-btn" role="tab" id="tab-activity" aria-controls="panel-activity" aria-selected="false" tabindex="-1"><span aria-hidden="true">🎨</span> กิจกรรมหลัก 6 กิจกรรม</button>
+        <button class="tab-btn" role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1"><span aria-hidden="true">🔄</span> เทียบ 2560–2568</button>
+      </div>
+    </div>
+    <div class="tab-group">
+      <p class="tab-group-label" id="grp-apply">ใช้งานจริง</p>
+      <div class="tablist" role="tablist" aria-labelledby="grp-apply">
+        <button class="tab-btn" role="tab" id="tab-week" aria-controls="panel-week" aria-selected="false" tabindex="-1"><span aria-hidden="true">🗓</span> แผนใช้ AI รายสัปดาห์</button>
+        <button class="tab-btn" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false" tabindex="-1"><span aria-hidden="true">❓</span> แก้ปัญหาที่พบบ่อย</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+  <!-- ===== PANEL: แผนการจัดประสบการณ์ ===== -->
+  <div id="panel-plan" class="section" role="tabpanel" aria-labelledby="tab-plan" tabindex="0">
+    <div class="info-box info-purple">
+      <span aria-hidden="true">🌱</span> <strong>ปฐมวัยใช้ "แผนการจัดประสบการณ์"</strong> — องค์ประกอบ 9 ส่วน · ประเมินด้วยการสังเกต ไม่มีการทดสอบ · ทุกแผนเชื่อมโยงความสามารถผู้เรียน 4 ด้าน
+    </div>
+
+    <section class="card" aria-labelledby="h-plan-a">
+      <div class="card-head">
+        <div class="card-icon" aria-hidden="true">📋</div>
+        <h2 class="card-title" id="h-plan-a">สร้าง Prompt แผนกิจกรรมเดี่ยว <span class="badge badge-purple">แบบ A</span></h2>
+      </div>
+      <div class="grid2">
+        <div class="field-row">
+          <label class="field-label" for="p-level">ระดับชั้น</label>
+          <select class="field-select" id="p-level">
+            <option value="k1" data-age="3-4" data-name="อนุบาล 1">อนุบาล 1 (อายุ 3–4 ปี)</option>
+            <option value="k2" data-age="4-5" data-name="อนุบาล 2">อนุบาล 2 (อายุ 4–5 ปี)</option>
+            <option value="k3" data-age="5-6" data-name="อนุบาล 3">อนุบาล 3 (อายุ 5–6 ปี)</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="p-activity">กิจกรรมหลัก</label>
+          <select class="field-select" id="p-activity">
+            <option>เคลื่อนไหวและจังหวะ</option>
+            <option>เสริมประสบการณ์</option>
+            <option>ศิลปะสร้างสรรค์</option>
+            <option>การเล่นตามมุม (เล่นเสรี)</option>
+            <option>กลางแจ้ง</option>
+            <option>เกมการศึกษา</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="p-unit">หน่วยการเรียนรู้</label>
+          <input class="field-input" id="p-unit" placeholder="เช่น น้ำ, ต้นไม้, ครอบครัว">
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="p-topic">เรื่อง</label>
+          <input class="field-input" id="p-topic" placeholder="เช่น ประโยชน์ของน้ำ">
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="p-students">จำนวนเด็ก (คน)</label>
+          <input class="field-input" id="p-students" type="number" min="1" max="45" placeholder="25">
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="p-time">เวลา</label>
+          <select class="field-select" id="p-time">
+            <option>20 นาที</option><option>25 นาที</option><option selected>30 นาที</option>
+            <option>40 นาที</option><option>60 นาที</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="p-domain">ความสามารถผู้เรียนที่มุ่งพัฒนา</label>
+          <select class="field-select" id="p-domain">
+            <option>ด้านที่ 1 สุขภาวะทางกาย</option>
+            <option>ด้านที่ 2 อารมณ์ จิตใจ และสังคม</option>
+            <option>ด้านที่ 3 ความเป็นพลเมืองและความเป็นไทย</option>
+            <option>ด้านที่ 4 สติปัญญา</option>
+            <option>ด้านที่ 1 และ 2</option>
+            <option>ด้านที่ 2 และ 4</option>
+            <option>ครบทั้ง 4 ด้าน</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="p-format">รูปแบบผลลัพธ์</label>
+          <select class="field-select" id="p-format">
+            <option>ตาราง 2 คอลัมน์ ความยาวไม่เกิน 1 หน้า A4</option>
+            <option>ข้อย่อยชัดเจน ความยาวไม่เกิน 1 หน้า A4</option>
+            <option>แยกครบ 9 องค์ประกอบ ความยาวไม่เกิน 2 หน้า A4</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row" style="margin-top:6px">
+        <label class="field-label" for="p-special">เงื่อนไขพิเศษ (ถ้ามี)</label>
+        <input class="field-input" id="p-special" placeholder="เช่น มีเด็กที่ต้องการการดูแลพิเศษ 1 คน, บริบทชุมชนเกษตร">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" data-gen="plan"><span aria-hidden="true">✨</span> สร้าง Prompt</button>
+        <button class="btn" data-copy="plan-prompt"><span aria-hidden="true">📋</span> คัดลอก</button>
+        <button class="btn" data-clear="plan-prompt"><span aria-hidden="true">🧹</span> ล้าง Prompt</button>
+      </div>
+      <div class="prompt-box" id="plan-prompt"><span class="prompt-placeholder">กรอกข้อมูลด้านบน แล้วกดสร้าง Prompt</span></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-plan-b">
+      <div class="card-head">
+        <div class="card-icon" aria-hidden="true">🌈</div>
+        <h2 class="card-title" id="h-plan-b">สร้าง Prompt แผนบูรณาการครบ 6 กิจกรรมหลัก <span class="badge badge-teal">แบบ B</span></h2>
+      </div>
+      <div class="grid2">
+        <div class="field-row">
+          <label class="field-label" for="pb-level">ระดับชั้น</label>
+          <select class="field-select" id="pb-level">
+            <option value="k1" data-age="3-4" data-name="อนุบาล 1">อนุบาล 1 (อายุ 3–4 ปี)</option>
+            <option value="k2" data-age="4-5" data-name="อนุบาล 2">อนุบาล 2 (อายุ 4–5 ปี)</option>
+            <option value="k3" data-age="5-6" data-name="อนุบาล 3">อนุบาล 3 (อายุ 5–6 ปี)</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="pb-unit">หน่วยการเรียนรู้</label>
+          <input class="field-input" id="pb-unit" placeholder="เช่น ต้นไม้, สัตว์เลี้ยง">
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="pb-students">จำนวนเด็ก (คน)</label>
+          <input class="field-input" id="pb-students" type="number" min="1" max="45" placeholder="20">
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="pb-time">จำนวนคาบ / เวลา</label>
+          <select class="field-select" id="pb-time">
+            <option>3 ช่วงกิจกรรม ช่วงละ 20–30 นาที</option>
+            <option>6 ช่วงกิจกรรม ช่วงละ 20–30 นาที</option>
+            <option>1 วัน (ครบทุกกิจกรรมหลัก)</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" data-gen="planb"><span aria-hidden="true">✨</span> สร้าง Prompt บูรณาการ</button>
+        <button class="btn" data-copy="planb-prompt"><span aria-hidden="true">📋</span> คัดลอก</button>
+        <button class="btn" data-clear="planb-prompt"><span aria-hidden="true">🧹</span> ล้าง Prompt</button>
+      </div>
+      <div class="prompt-box" id="planb-prompt"><span class="prompt-placeholder">กรอกข้อมูลด้านบน แล้วกดสร้าง Prompt บูรณาการ</span></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-checklist">
+      <div class="card-head">
+        <div class="card-icon" aria-hidden="true">✅</div>
+        <h2 class="card-title" id="h-checklist">ตรวจแผน 9 องค์ประกอบก่อนส่ง <span class="badge badge-green">บันทึกอัตโนมัติ</span></h2>
+      </div>
+      <ul class="checklist" id="checklist">
+        <li><button class="chk-btn" role="checkbox" aria-checked="false" data-chk="c1"><span class="chk-box" aria-hidden="true"></span><span class="chk-text">ส่วนที่ 1 ข้อมูลพื้นฐานครบ: หน่วย เรื่อง ระดับชั้น อายุ จำนวนเด็ก เวลา ประเภทกิจกรรมหลัก</span></button></li>
+        <li><button class="chk-btn" role="checkbox" aria-checked="false" data-chk="c2"><span class="chk-box" aria-hidden="true"></span><span class="chk-text">ส่วนที่ 2 ระบุความสามารถผู้เรียนที่มุ่งพัฒนา พร้อมตัวบ่งชี้ความสามารถตามช่วงอายุ</span></button></li>
+        <li><button class="chk-btn" role="checkbox" aria-checked="false" data-chk="c3"><span class="chk-box" aria-hidden="true"></span><span class="chk-text">ส่วนที่ 3 จุดประสงค์ K P A ครบ ใช้กริยาที่สังเกตได้ (บอกได้ ชี้บอกได้ แสดงได้) เลี่ยงคำว่า "เข้าใจ"</span></button></li>
+        <li><button class="chk-btn" role="checkbox" aria-checked="false" data-chk="c4"><span class="chk-box" aria-hidden="true"></span><span class="chk-text">ส่วนที่ 4 ระบุประสบการณ์สำคัญ และสาระที่ควรรู้ ครบทั้งสองส่วน</span></button></li>
+        <li><button class="chk-btn" role="checkbox" aria-checked="false" data-chk="c5"><span class="chk-box" aria-hidden="true"></span><span class="chk-text">ส่วนที่ 5 ขั้นตอนกิจกรรมมีขั้นนำ ขั้นดำเนินกิจกรรม ขั้นสรุป พร้อมบทบาทครูและเด็กชัดเจน</span></button></li>
+        <li><button class="chk-btn" role="checkbox" aria-checked="false" data-chk="c6"><span class="chk-box" aria-hidden="true"></span><span class="chk-text">ส่วนที่ 6 สื่อเรียงลำดับ ของจริง → ของจำลอง → รูปภาพ → สัญลักษณ์ (ภาพจาก AI อยู่ในขั้นรูปภาพ ใช้ต่อจากของจริง ไม่ใช้แทน)</span></button></li>
+        <li><button class="chk-btn" role="checkbox" aria-checked="false" data-chk="c7"><span class="chk-box" aria-hidden="true"></span><span class="chk-text">ส่วนที่ 7 การประเมินพัฒนาการใช้การสังเกต ไม่ปรากฏคำว่า "ข้อสอบ" หรือ "ทดสอบ"</span></button></li>
+        <li><button class="chk-btn" role="checkbox" aria-checked="false" data-chk="c8"><span class="chk-box" aria-hidden="true"></span><span class="chk-text">ส่วนที่ 8 มีบันทึกหลังจัดกิจกรรม (เว้นช่องสำหรับกรอกหลังจัดประสบการณ์)</span></button></li>
+        <li><button class="chk-btn" role="checkbox" aria-checked="false" data-chk="c9"><span class="chk-box" aria-hidden="true"></span><span class="chk-text">ส่วนที่ 9 มีช่องลายมือชื่อครูผู้สอน หัวหน้าสายชั้น และผู้บริหาร</span></button></li>
+        <li><button class="chk-btn" role="checkbox" aria-checked="false" data-chk="c10"><span class="chk-box" aria-hidden="true"></span><span class="chk-text">ไม่มีศัพท์ระดับประถมปะปน เช่น "คาบเรียน" "รายวิชา" "สาระการเรียนรู้"</span></button></li>
+      </ul>
+      <div class="chk-progress">
+        <span>ตรวจแล้ว <strong id="chk-count" style="color:var(--success)">0</strong> จาก 10 รายการ</span>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <button class="btn" id="chk-reset" style="padding:6px 13px">ล้างเครื่องหมาย</button>
+      </div>
+      <p class="source-note" id="storage-note">สถานะการตรวจจะถูกบันทึกไว้ในเครื่องของท่าน และคงอยู่เมื่อเปิดไฟล์นี้ครั้งถัดไป</p>
+    </section>
+  </div>
+
+  <!-- ===== PANEL: สื่อ นิทาน เกม ===== -->
+  <div id="panel-media" class="section" role="tabpanel" aria-labelledby="tab-media" tabindex="0" hidden>
+    <section class="card" aria-labelledby="h-media">
+      <div class="card-head">
+        <div class="card-icon" aria-hidden="true">🎭</div>
+        <h2 class="card-title" id="h-media">สร้าง Prompt สื่อ นิทาน เพลง และเกม</h2>
+      </div>
+      <div class="grid2">
+        <div class="field-row">
+          <label class="field-label" for="m-type">ประเภทสื่อ</label>
+          <select class="field-select" id="m-type">
+            <option value="story">นิทานประกอบหน่วย (พร้อมคำถามชวนคิด)</option>
+            <option value="song">เพลงและคำคล้องจอง</option>
+            <option value="game">เกมการศึกษา (จับคู่ จัดหมวดหมู่ เรียงลำดับ)</option>
+            <option value="art">กิจกรรมศิลปะสร้างสรรค์</option>
+            <option value="outdoor">เกมกลางแจ้ง / เกมพื้นบ้าน</option>
+            <option value="question">คำถามปลายเปิดสำหรับกิจกรรมวงกลม</option>
+            <option value="corner">สื่อมุมประสบการณ์</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="m-level">ระดับชั้น</label>
+          <select class="field-select" id="m-level">
+            <option value="k1" data-age="3-4" data-name="อนุบาล 1">อนุบาล 1 (อายุ 3–4 ปี)</option>
+            <option value="k2" data-age="4-5" data-name="อนุบาล 2">อนุบาล 2 (อายุ 4–5 ปี)</option>
+            <option value="k3" data-age="5-6" data-name="อนุบาล 3">อนุบาล 3 (อายุ 5–6 ปี)</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="m-unit">หน่วย / หัวข้อ</label>
+          <input class="field-input" id="m-unit" placeholder="เช่น ครอบครัว, สัตว์เลี้ยง">
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="m-domain">ความสามารถผู้เรียนที่เชื่อมโยง</label>
+          <select class="field-select" id="m-domain">
+            <option>ด้านที่ 1 สุขภาวะทางกาย</option>
+            <option>ด้านที่ 2 อารมณ์ จิตใจ และสังคม</option>
+            <option>ด้านที่ 3 ความเป็นพลเมืองและความเป็นไทย</option>
+            <option>ด้านที่ 4 สติปัญญา</option>
+            <option>ด้านที่ 2 และ 3</option>
+            <option>ด้านที่ 3 และ 4</option>
+          </select>
+        </div>
+      </div>
+      <div class="img-opt" id="img-opt" role="group" aria-labelledby="img-toggle-label">
+        <label class="toggle">
+          <input type="checkbox" id="img-toggle" aria-describedby="img-hint">
+          <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+          <span id="img-toggle-label"><span aria-hidden="true">🖼</span> สร้าง Prompt ภาพประกอบคู่กัน</span>
+        </label>
+        <p class="img-opt-hint" id="img-hint">สร้าง Prompt สองชุดจากข้อมูลเดียวกัน ชุดที่ 1 สร้างสื่อพร้อมรายการภาพที่ต้องใช้ ชุดที่ 2 สร้างภาพที่ออกแบบมาสำหรับสื่อชนิดนั้นโดยเฉพาะ</p>
+        <div class="grid2 img-fields" id="img-fields" hidden>
+          <div class="field-row">
+            <label class="field-label" for="img-style">ลักษณะภาพ <span class="field-hint">(ควรใช้แบบเดียวกันทั้งหน่วย)</span></label>
+            <select class="field-select" id="img-style">
+              <option value="cartoon">การ์ตูนเส้นหนา สีเรียบ</option>
+              <option value="watercolor">สีน้ำนุ่มนวล แบบหนังสือนิทาน</option>
+              <option value="crayon">สีเทียนและสีไม้ แบบวาดด้วยมือ</option>
+              <option value="paper">กระดาษตัดปะติด</option>
+              <option value="realistic">ภาพวาดเสมือนจริง (ไม่ใช่ภาพถ่าย)</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="img-use">การนำไปใช้</label>
+            <select class="field-select" id="img-use">
+              <option value="bigbook">หนังสือนิทานเล่มใหญ่ (แนวนอน 4:3)</option>
+              <option value="screen">ฉายขึ้นจอหรือทีวี (แนวนอน 16:9)</option>
+              <option value="card">พิมพ์เป็นบัตรภาพ (จัตุรัส 1:1)</option>
+              <option value="poster">พิมพ์เป็นโปสเตอร์ A4 (แนวตั้ง 3:4)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" data-gen="media"><span aria-hidden="true">✨</span> สร้าง Prompt</button>
+        <button class="btn" data-copy="media-prompt"><span aria-hidden="true">📋</span> คัดลอก</button>
+        <button class="btn" data-clear="media-prompt"><span aria-hidden="true">🧹</span> ล้าง Prompt</button>
+      </div>
+      <p class="step-label" id="step1-label" hidden><span class="step-num">1</span> Prompt สร้างสื่อ <span class="badge badge-purple">วางใน Claude · ChatGPT · Gemini</span></p>
+      <div class="prompt-box" id="media-prompt"><span class="prompt-placeholder">กรอกข้อมูลด้านบน แล้วกดสร้าง Prompt</span></div>
+
+      <div class="img-block" id="img-block" hidden>
+        <p class="step-label"><span class="step-num">2</span> Prompt สร้างภาพประกอบ <span class="badge badge-teal">วางในเครื่องมือสร้างภาพ</span></p>
+        <div class="prompt-box prompt-box-img" id="image-prompt"><span class="prompt-placeholder">กดสร้าง Prompt ด้านบน ระบบจะสร้าง Prompt ภาพให้พร้อมกัน</span></div>
+        <div class="btn-row" style="margin-top:0">
+          <button class="btn" data-copy="image-prompt"><span aria-hidden="true">📋</span> คัดลอก Prompt ภาพ</button>
+          <button class="btn" data-clear="image-prompt"><span aria-hidden="true">🧹</span> ล้าง Prompt ภาพ</button>
+        </div>
+
+        <p class="flow-title">ลำดับการใช้ Prompt ทั้งสองชุด</p>
+        <ol class="flow-note">
+          <li>คัดลอก Prompt ชุดที่ 1 ไปวางใน Claude, ChatGPT หรือ Gemini จะได้สื่อพร้อม <strong>รายการภาพภาษาอังกฤษ</strong> ท้ายผลลัพธ์</li>
+          <li>คัดลอก Prompt ชุดที่ 2 แล้วแทนที่ข้อความ <strong>[PASTE ...]</strong> ด้วยรายการภาพจากขั้นที่ 1</li>
+          <li>วางในเครื่องมือสร้างภาพ หากสร้างได้ทีละภาพ ให้ใช้ Prompt เดิมและเปลี่ยนเฉพาะบรรทัดรายการภาพ ลักษณะภาพจะคงเดิมทั้งชุด</li>
+          <li>ตรวจทุกภาพตามรายการด้านล่าง แล้วพิมพ์ข้อความภาษาไทยเองใน Canva หรือ PowerPoint</li>
+        </ol>
+
+        <div class="img-warn" role="note" aria-labelledby="h-warn">
+          <p class="img-warn-title" id="h-warn"><span aria-hidden="true">⚠️</span> ตรวจทุกภาพก่อนนำไปใช้กับเด็ก</p>
+          <ul class="tip-list">
+            <li><span aria-hidden="true">🔤</span><span><strong>ตัวอักษรในภาพ</strong> — Prompt สั่งห้ามมีตัวอักษรแล้ว หากยังปรากฏ ให้สร้างใหม่หรือลบออก เพราะภาษาไทยในภาพจาก AI มักสะกดผิด</span></li>
+            <li><span aria-hidden="true">🔍</span><span><strong>รายละเอียดคลาดเคลื่อน</strong> — ขยายตรวจนิ้วมือ ขา ตา ของคนและสัตว์ทุกภาพ</span></li>
+            <li><span aria-hidden="true">🧒</span><span><strong>ความซับซ้อนเกินวัย</strong> — ครูคือผู้คัดกรองด่านสุดท้าย ใช้ความรู้ด้านพัฒนาการตัดสินว่าภาพเหมาะกับเด็กในห้องหรือไม่</span></li>
+            <li><span aria-hidden="true">🎭</span><span><strong>ตัวละครไม่คงเดิม</strong> — ในชุดภาพนิทาน ตัวละครต้องหน้าตาเหมือนกันทุกฉาก เด็กเล็กจะเข้าใจว่าคนละตัวหากรูปลักษณ์เปลี่ยน</span></li>
+            <li><span aria-hidden="true">🧸</span><span><strong>ภาพไม่ทดแทนของจริง</strong> — ภาพอยู่ขั้นที่ 3 ของลำดับสื่อ ใช้หลังจากเด็กได้สัมผัสของจริงหรือของจำลองแล้ว</span></li>
+            <li><span aria-hidden="true">🔒</span><span><strong>ไม่ใช้ภาพหรือข้อมูลเด็กจริง</strong> — ห้ามอัปโหลดรูปถ่ายเด็กหรือใส่ชื่อเด็กเป็นต้นแบบในการสร้างภาพ</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-tools">
+      <div class="card-head">
+        <div class="card-icon" aria-hidden="true">🛠</div>
+        <h2 class="card-title" id="h-tools">เครื่องมือ AI ที่ครูปฐมวัยใช้ได้</h2>
+      </div>
+      <div class="tool-item"><span class="tool-dot" aria-hidden="true"></span><div><p class="tool-name">Claude (claude.ai)</p><p class="tool-desc">ตอบละเอียด เหมาะกับงานเขียนแผนการจัดประสบการณ์ เกณฑ์การประเมิน และการวิเคราะห์เอกสารแนบ</p></div></div>
+      <div class="tool-item"><span class="tool-dot" aria-hidden="true"></span><div><p class="tool-name">Canva for Education (canva.com/education)</p><p class="tool-desc">เทมเพลตภาษาไทยจำนวนมาก สร้างใบงาน ป้ายชื่อ สื่อการสอน ครูขอสิทธิ์ใช้งานสำหรับสถานศึกษาได้</p></div></div>
+      <div class="tool-item"><span class="tool-dot" aria-hidden="true"></span><div><p class="tool-name">Botnoi Voice (botnoi.ai)</p><p class="tool-desc">แปลงข้อความเป็นเสียงภาษาไทย มีเสียงเด็กให้เลือก เหมาะกับการทำนิทานเสียงประกอบหน่วย</p></div></div>
+      <div class="tool-item"><span class="tool-dot" aria-hidden="true"></span><div><p class="tool-name">NotebookLM (notebooklm.google.com)</p><p class="tool-desc">อัปโหลดไฟล์หลักสูตรแล้วถามคำถามจากเอกสารโดยตรง ลดความเสี่ยงที่ AI จะตอบจากข้อมูลนอกเอกสาร</p></div></div>
+      <div class="tool-item"><span class="tool-dot" aria-hidden="true"></span><div><p class="tool-name">Gamma (gamma.app)</p><p class="tool-desc">สร้างสไลด์และโปสเตอร์จากข้อความ เหมาะกับสื่อนำเสนอผู้ปกครองในวันประชุมชั้นเรียน</p></div></div>
+      <p class="source-note">เงื่อนไขการใช้งานฟรี โควตา และฟีเจอร์ของเครื่องมือเหล่านี้เปลี่ยนแปลงบ่อย โปรดตรวจสอบที่เว็บไซต์ผู้ให้บริการก่อนวางแผนใช้งานจริง รายการนี้ปรับปรุงล่าสุดเดือนกันยายน 2569</p>
+    </section>
+  </div>
+
+  <!-- ===== PANEL: ประเมินพัฒนาการ ===== -->
+  <div id="panel-assess" class="section" role="tabpanel" aria-labelledby="tab-assess" tabindex="0" hidden>
+    <div class="info-box info-orange">
+      <span aria-hidden="true">📊</span> <strong>การประเมินพัฒนาการปฐมวัยใช้การสังเกตเป็นหลัก</strong> — เครื่องมือที่ใช้ได้คือ แบบบันทึกการสังเกต แฟ้มสะสมงาน และแบบตรวจสอบรายการ ไม่ใช้แบบทดสอบวัดผลสัมฤทธิ์
+    </div>
+    <section class="card" aria-labelledby="h-assess">
+      <div class="card-head">
+        <div class="card-icon" aria-hidden="true">📊</div>
+        <h2 class="card-title" id="h-assess">สร้าง Prompt เครื่องมือประเมินพัฒนาการ</h2>
+      </div>
+      <div class="grid2">
+        <div class="field-row">
+          <label class="field-label" for="a-type">ประเภทเครื่องมือ</label>
+          <select class="field-select" id="a-type">
+            <option value="checklist">แบบตรวจสอบรายการ (Checklist) รายกิจกรรม</option>
+            <option value="record4">แบบบันทึกพัฒนาการรายบุคคล 4 ด้าน</option>
+            <option value="rubric3">เกณฑ์ประเมิน 3 ระดับ (ดี / พอใช้ / ควรส่งเสริม)</option>
+            <option value="portfolio">แฟ้มสะสมงาน — เกณฑ์คัดเลือกชิ้นงาน</option>
+            <option value="corner">แบบบันทึกการสังเกตในมุมเล่น</option>
+            <option value="report">รายงานพัฒนาการรายบุคคลสำหรับผู้ปกครอง</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="a-level">ระดับชั้น</label>
+          <select class="field-select" id="a-level">
+            <option value="k1" data-age="3-4" data-name="อนุบาล 1">อนุบาล 1 (อายุ 3–4 ปี)</option>
+            <option value="k2" data-age="4-5" data-name="อนุบาล 2">อนุบาล 2 (อายุ 4–5 ปี)</option>
+            <option value="k3" data-age="5-6" data-name="อนุบาล 3">อนุบาล 3 (อายุ 5–6 ปี)</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="a-activity">หน่วย / กิจกรรมที่ประเมิน</label>
+          <input class="field-input" id="a-activity" placeholder="เช่น กิจกรรมเสริมประสบการณ์ หน่วยน้ำ">
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="a-domain">ความสามารถผู้เรียนที่ประเมิน</label>
+          <select class="field-select" id="a-domain">
+            <option>ด้านที่ 1 สุขภาวะทางกาย</option>
+            <option>ด้านที่ 2 อารมณ์ จิตใจ และสังคม</option>
+            <option>ด้านที่ 3 ความเป็นพลเมืองและความเป็นไทย</option>
+            <option>ด้านที่ 4 สติปัญญา</option>
+            <option>ครบทั้ง 4 ด้าน</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" data-gen="assess"><span aria-hidden="true">✨</span> สร้าง Prompt</button>
+        <button class="btn" data-copy="assess-prompt"><span aria-hidden="true">📋</span> คัดลอก</button>
+        <button class="btn" data-clear="assess-prompt"><span aria-hidden="true">🧹</span> ล้าง Prompt</button>
+      </div>
+      <div class="prompt-box" id="assess-prompt"><span class="prompt-placeholder">กรอกข้อมูลด้านบน แล้วกดสร้าง Prompt</span></div>
+    </section>
+  </div>
+
+  <!-- ===== PANEL: 4 ด้าน ===== -->
+  <div id="panel-domains" class="section" role="tabpanel" aria-labelledby="tab-domains" tabindex="0" hidden>
+    <div class="info-box info-purple">
+      <span aria-hidden="true">🌟</span> หลักสูตร พ.ศ. 2568 กำหนดคุณภาพผู้เรียนเป็น <strong>ความสามารถผู้เรียน 4 ด้าน</strong> ตามแนวคิดฐานสมรรถนะ โดยแยกเป็นความสามารถเมื่อจบระดับปฐมวัย และความสามารถเมื่อจบชั้นปี
+    </div>
+    <div class="domain-grid" style="margin-bottom:16px">
+      <div class="domain-card d1">
+        <p class="domain-num" style="color:#a02020">ด้านที่ 1</p>
+        <p class="domain-name" style="color:#7d1414">สุขภาวะทางกาย</p>
+        <p class="domain-desc">ร่างกายเจริญเติบโตตามวัย แข็งแรง ปลอดภัย มีสุขนิสัยที่ดี มีทักษะการเคลื่อนไหวและการใช้กล้ามเนื้อมัดใหญ่-มัดเล็ก</p>
+      </div>
+      <div class="domain-card d2">
+        <p class="domain-num" style="color:#9c5514">ด้านที่ 2</p>
+        <p class="domain-name" style="color:#733c0b">อารมณ์ จิตใจ และสังคม</p>
+        <p class="domain-desc">สุขภาพจิตดี มีความสุข มีสุนทรียภาพ สร้างสัมพันธภาพที่ดีกับผู้อื่น มีคุณธรรมจริยธรรม แสดงออกผ่านศิลปะ ดนตรี และการเคลื่อนไหวสร้างสรรค์</p>
+      </div>
+      <div class="domain-card d3">
+        <p class="domain-num" style="color:#1a5296">ด้านที่ 3</p>
+        <p class="domain-name" style="color:#123c70">ความเป็นพลเมืองและความเป็นไทย</p>
+        <p class="domain-desc">มีทักษะชีวิตตามหลักปรัชญาของเศรษฐกิจพอเพียง มีวินัยในตนเอง รักความเป็นไทย อยู่ร่วมกับผู้อื่นได้ และดูแลรักษาธรรมชาติสิ่งแวดล้อม</p>
+      </div>
+      <div class="domain-card d4">
+        <p class="domain-num" style="color:#6b2299">ด้านที่ 4</p>
+        <p class="domain-name" style="color:#4c1470">สติปัญญา</p>
+        <p class="domain-desc">มีทักษะการคิด ใช้ภาษาสื่อสารได้เหมาะสมกับวัย มีจินตนาการและความคิดสร้างสรรค์ แสวงหาความรู้ และมีเจตคติที่ดีต่อการเรียนรู้</p>
+      </div>
+    </div>
+
+    <section class="card" aria-labelledby="h-vocab-table">
+      <div class="card-head">
+        <div class="card-icon" aria-hidden="true">📖</div>
+        <h2 class="card-title" id="h-vocab-table">ตารางเทียบคำศัพท์ฉบับสมบูรณ์</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption class="visually-hidden">ตารางเทียบคำที่หลักสูตร พ.ศ. 2568 ใช้ กับคำที่ควรหลีกเลี่ยง พร้อมความหมาย</caption>
+          <thead>
+            <tr><th scope="col">คำที่ใช้ในหลักสูตร 2568</th><th scope="col">คำที่ควรหลีกเลี่ยง</th><th scope="col">ความหมาย</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="correct">แผนการจัดประสบการณ์</td><td class="avoid">แผนการสอน</td><td class="meaning">เอกสารวางแผนกิจกรรมส่งเสริมพัฒนาการ</td></tr>
+            <tr><td class="correct">ความสามารถผู้เรียน 4 ด้าน</td><td class="avoid">มาตรฐานคุณลักษณะที่พึงประสงค์ 12 มาตรฐาน</td><td class="meaning">เป้าหมายคุณภาพผู้เรียนตามหลักสูตร 2568</td></tr>
+            <tr><td class="correct">ตัวบ่งชี้ความสามารถ</td><td class="avoid">สภาพที่พึงประสงค์</td><td class="meaning">พฤติกรรมที่คาดหวังตามช่วงอายุและด้านความสามารถ</td></tr>
+            <tr><td class="correct">ประสบการณ์สำคัญ</td><td class="avoid">เนื้อหาวิชา / บทเรียน</td><td class="meaning">แนวทางให้ครูออกแบบกิจกรรมส่งเสริมพัฒนาการ</td></tr>
+            <tr><td class="correct">สาระที่ควรรู้</td><td class="avoid">สาระการเรียนรู้</td><td class="meaning">ความรู้และข้อมูลที่เด็กได้รับผ่านกิจกรรม</td></tr>
+            <tr><td class="correct">การประเมินพัฒนาการด้วยการสังเกต</td><td class="avoid">การทดสอบ / ข้อสอบ / การสอบ</td><td class="meaning">ใช้การสังเกต บันทึก และแฟ้มสะสมงาน</td></tr>
+            <tr><td class="correct">กิจกรรมหลัก 6 กิจกรรม</td><td class="avoid">คาบเรียน / รายวิชา / วิชา</td><td class="meaning">กรอบการจัดกิจกรรมประจำวัน</td></tr>
+            <tr><td class="correct">บอกได้ ชี้บอกได้ แสดงได้</td><td class="avoid">เข้าใจ / รู้จัก (ในจุดประสงค์)</td><td class="meaning">กริยาที่สังเกตได้ ใช้เขียนจุดประสงค์ K P A</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">
+        ตารางนี้เป็นแนวปฏิบัติเพื่อความสอดคล้องของถ้อยคำในเอกสาร ไม่ใช่ข้อห้ามตามกฎหมาย
+        ก่อนใช้อ้างอิงในเอกสารราชการ โปรดตรวจสอบกับหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568 และคู่มือหลักสูตรฉบับที่ต้นสังกัดประกาศใช้
+      </p>
+    </section>
+  </div>
+
+  <!-- ===== PANEL: 6 กิจกรรมหลัก ===== -->
+  <div id="panel-activity" class="section" role="tabpanel" aria-labelledby="tab-activity" tabindex="0" hidden>
+    <div class="info-box info-teal">
+      <span aria-hidden="true">🎭</span> กรอบกิจกรรมหลัก 6 กิจกรรมยังคงเดิมจากหลักสูตร พ.ศ. 2560 แต่ทุกกิจกรรมต้องเชื่อมโยงกับ <strong>ความสามารถผู้เรียน 4 ด้าน</strong>
+    </div>
+    <div class="act-grid" style="margin-bottom:16px">
+      <div class="act-card act-music">
+        <p class="act-title"><span aria-hidden="true">🎵</span> เคลื่อนไหวและจังหวะ · 20–30 นาที</p>
+        <p class="act-desc">AI ช่วยได้: เพลง คำคล้องจอง ท่าทางประกอบ กิจกรรมเคลื่อนไหวสร้างสรรค์</p>
+        <p class="act-link" style="color:#8a4a10">เชื่อมโยง ด้านที่ 1 และ 2</p>
+      </div>
+      <div class="act-card act-exp">
+        <p class="act-title"><span aria-hidden="true">💬</span> เสริมประสบการณ์ · 20–30 นาที</p>
+        <p class="act-desc">AI ช่วยได้: นิทาน คำถามปลายเปิด กิจกรรมสนทนาวงกลม การอภิปรายกลุ่ม</p>
+        <p class="act-link" style="color:#173a72">เชื่อมโยง ด้านที่ 4</p>
+      </div>
+      <div class="act-card act-art">
+        <p class="act-title"><span aria-hidden="true">🎨</span> ศิลปะสร้างสรรค์ · 20–30 นาที</p>
+        <p class="act-desc">AI ช่วยได้: เทคนิคศิลปะตามวัย ขั้นตอนกิจกรรมที่เปิดโอกาสให้เด็กสร้างสรรค์</p>
+        <p class="act-link" style="color:#8a1d5c">เชื่อมโยง ด้านที่ 2 และ 4</p>
+      </div>
+      <div class="act-card act-play">
+        <p class="act-title"><span aria-hidden="true">🏠</span> เล่นตามมุม (เล่นเสรี) · 40–60 นาที</p>
+        <p class="act-desc">AI ช่วยได้: ออกแบบมุมประสบการณ์ สื่อในมุม แบบบันทึกการสังเกตจากการเล่น</p>
+        <p class="act-link" style="color:#1b5e1b">เชื่อมโยง ด้านที่ 2 และ 3</p>
+      </div>
+      <div class="act-card act-outdoor">
+        <p class="act-title"><span aria-hidden="true">🌳</span> กลางแจ้ง · 20–30 นาที</p>
+        <p class="act-desc">AI ช่วยได้: เกมพื้นบ้าน กิจกรรมส่งเสริมกล้ามเนื้อมัดใหญ่ การสำรวจธรรมชาติ</p>
+        <p class="act-link" style="color:#705c1a">เชื่อมโยง ด้านที่ 1 และ 3</p>
+      </div>
+      <div class="act-card act-game">
+        <p class="act-title"><span aria-hidden="true">🎲</span> เกมการศึกษา · 20–30 นาที</p>
+        <p class="act-desc">AI ช่วยได้: เกมจับคู่ จัดหมวดหมู่ เรียงลำดับ พร้อมวิธีปรับระดับความยากรายบุคคล</p>
+        <p class="act-link" style="color:#5c1d8a">เชื่อมโยง ด้านที่ 4</p>
+      </div>
+    </div>
+
+    <section class="card" aria-labelledby="h-quick-act">
+      <div class="card-head">
+        <div class="card-icon" aria-hidden="true">⚡</div>
+        <h2 class="card-title" id="h-quick-act">Prompt สำเร็จรูปตามกิจกรรมหลัก</h2>
+      </div>
+      <p style="font-size:var(--fs-sm);color:var(--gray-700);margin-bottom:12px">กดที่การ์ดเพื่อคัดลอก แล้วนำไปวางในเครื่องมือ AI ที่ใช้อยู่ ช่องที่อยู่ในวงเล็บเหลี่ยมให้แทนที่ด้วยข้อมูลของท่าน</p>
+      <div class="quick-grid">
+        <button class="quick-card" data-prompt="qa-music"><span class="quick-card-title"><span aria-hidden="true">🎵</span> เพลงและคำคล้องจอง</span><span class="quick-card-sub">กิจกรรมเคลื่อนไหวและจังหวะ</span></button>
+        <button class="quick-card" data-prompt="qa-exp"><span class="quick-card-title"><span aria-hidden="true">💬</span> เสริมประสบการณ์</span><span class="quick-card-sub">วงกลม พร้อมคำถามปลายเปิด</span></button>
+        <button class="quick-card" data-prompt="qa-art"><span class="quick-card-title"><span aria-hidden="true">🎨</span> ศิลปะสร้างสรรค์</span><span class="quick-card-sub">เทคนิคตามวัย วัสดุหาง่าย</span></button>
+        <button class="quick-card" data-prompt="qa-corner"><span class="quick-card-title"><span aria-hidden="true">🏠</span> เล่นตามมุม</span><span class="quick-card-sub">สื่อในมุม พร้อมแบบบันทึกสังเกต</span></button>
+        <button class="quick-card" data-prompt="qa-outdoor"><span class="quick-card-title"><span aria-hidden="true">🌳</span> กลางแจ้ง</span><span class="quick-card-sub">เกมพื้นบ้าน และสำรวจธรรมชาติ</span></button>
+        <button class="quick-card" data-prompt="qa-game"><span class="quick-card-title"><span aria-hidden="true">🎲</span> เกมการศึกษา</span><span class="quick-card-sub">จับคู่ จัดหมวดหมู่ เรียงลำดับ</span></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== PANEL: เปรียบเทียบหลักสูตร ===== -->
+  <div id="panel-compare" class="section" role="tabpanel" aria-labelledby="tab-compare" tabindex="0" hidden>
+    <section class="card" aria-labelledby="h-compare">
+      <div class="card-head">
+        <div class="card-icon" aria-hidden="true">🔄</div>
+        <h2 class="card-title" id="h-compare">เปรียบเทียบหลักสูตรการศึกษาปฐมวัย พ.ศ. 2560 กับ พ.ศ. 2568</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="cmp-table">
+          <caption class="visually-hidden">ตารางเปรียบเทียบประเด็นสำคัญระหว่างหลักสูตรการศึกษาปฐมวัย พ.ศ. 2560 และ พ.ศ. 2568</caption>
+          <thead>
+            <tr><th scope="col">ประเด็น</th><th scope="col">พ.ศ. 2560</th><th scope="col">พ.ศ. 2568</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>เป้าหมายคุณภาพผู้เรียน</strong></td>
+              <td class="old">มาตรฐานคุณลักษณะที่พึงประสงค์ 12 มาตรฐาน จัดกลุ่มตามพัฒนาการ 4 ด้าน (ร่างกาย อารมณ์-จิตใจ สังคม สติปัญญา)</td>
+              <td class="new">ความสามารถผู้เรียน 4 ด้าน ตามแนวคิดฐานสมรรถนะ</td>
+            </tr>
+            <tr>
+              <td><strong>หน่วยย่อยของเป้าหมาย</strong></td>
+              <td class="old">สภาพที่พึงประสงค์ จำแนกตามช่วงอายุ</td>
+              <td class="new">ตัวบ่งชี้ความสามารถ แยกเป็นความสามารถเมื่อจบระดับปฐมวัย และเมื่อจบชั้นปี</td>
+            </tr>
+            <tr>
+              <td><strong>ชื่อเอกสารการวางแผน</strong></td>
+              <td class="old">แผนการจัดประสบการณ์ (บางสถานศึกษาใช้คำว่า "แผนการสอน" ปะปน)</td>
+              <td class="new">แผนการจัดประสบการณ์ เป็นคำที่ใช้อย่างสม่ำเสมอทั้งฉบับ</td>
+            </tr>
+            <tr>
+              <td><strong>องค์ประกอบเนื้อหา</strong></td>
+              <td class="old">สาระการเรียนรู้ ประกอบด้วยประสบการณ์สำคัญ และสาระที่ควรรู้</td>
+              <td class="new">ใช้คำว่าประสบการณ์สำคัญ และสาระที่ควรรู้ โดยตรง</td>
+            </tr>
+            <tr>
+              <td><strong>การประเมิน</strong></td>
+              <td class="old">สังเกต บันทึก แฟ้มสะสมงาน เทียบกับสภาพที่พึงประสงค์</td>
+              <td class="new">สังเกต บันทึก แฟ้มสะสมงาน เทียบกับตัวบ่งชี้ความสามารถ</td>
+            </tr>
+            <tr>
+              <td><strong>กิจกรรมหลัก</strong></td>
+              <td class="old">6 กิจกรรมหลัก</td>
+              <td class="new">6 กิจกรรมหลักเช่นเดิม แต่ต้องเชื่อมโยงความสามารถ 4 ด้านในทุกแผน</td>
+            </tr>
+            <tr>
+              <td><strong>แนวคิดพื้นฐาน</strong></td>
+              <td class="old">พัฒนาการรอบด้านแบบองค์รวม ผ่านการเล่นและกิจกรรมที่เหมาะกับวัย</td>
+              <td class="new">คงปรัชญาเดิม เพิ่มแนวคิดฐานสมรรถนะ และบริบทการเรียนรู้ยุคดิจิทัล</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="info-box info-purple" style="margin-top:14px;margin-bottom:0">
+        <strong>สาระสำคัญของการเปลี่ยนแปลง</strong> — หลักสูตร 2568 พัฒนาต่อยอดจาก 2560 มิใช่การเปลี่ยนแบบถอนราก
+        โดยยังคงปรัชญาการศึกษาปฐมวัยและกรอบกิจกรรมหลักไว้ แต่เปลี่ยนภาษาของเป้าหมายจาก "คุณลักษณะที่พึงประสงค์"
+        มาสู่ "ความสามารถของผู้เรียน" ซึ่งเน้นสิ่งที่เด็กทำได้และแสดงออกได้จริง
+      </div>
+      <p class="source-note">
+        เนื้อหาในตารางเรียบเรียงจากหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568 สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน กระทรวงศึกษาธิการ
+        เพื่อใช้เป็นแนวทางประกอบการทำงาน กรณีมีข้อสงสัยด้านถ้อยคำหรือการตีความ ให้ยึดตามเอกสารหลักสูตรและคู่มือฉบับทางการเป็นสำคัญ
+      </p>
+    </section>
+  </div>
+
+  <!-- ===== PANEL: แผนรายสัปดาห์ ===== -->
+  <div id="panel-week" class="section" role="tabpanel" aria-labelledby="tab-week" tabindex="0" hidden>
+    <section class="card" aria-labelledby="h-week">
+      <div class="card-head">
+        <div class="card-icon" aria-hidden="true">🗓</div>
+        <h2 class="card-title" id="h-week">แนวทางใช้ AI ช่วยงานรายสัปดาห์ <span class="badge badge-green">ตัวอย่างการวางจังหวะ</span></h2>
+      </div>
+      <div class="table-scroll">
+        <table class="week-table">
+          <caption class="visually-hidden">ตารางแนวทางการใช้ AI ช่วยเตรียมกิจกรรมในแต่ละวันของสัปดาห์</caption>
+          <thead>
+            <tr><th scope="col">วัน</th><th scope="col">กิจกรรมหลัก</th><th scope="col">งานที่ให้ AI ช่วย</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="day-label">จันทร์</td><td>เคลื่อนไหวและจังหวะ + เสริมประสบการณ์</td><td>ร่างเพลงประจำหน่วย และชุดคำถามปลายเปิดสำหรับวงกลม</td></tr>
+            <tr><td class="day-label">อังคาร</td><td>ศิลปะสร้างสรรค์ + เล่นตามมุม</td><td>เสนอเทคนิคศิลปะ 3 แบบ และรายการสื่อในมุมเล่น</td></tr>
+            <tr><td class="day-label">พุธ</td><td>เสริมประสบการณ์ (นิทาน)</td><td>ร่างนิทานประกอบหน่วย พร้อมคำถามชวนคิดและกิจกรรมต่อยอด</td></tr>
+            <tr><td class="day-label">พฤหัสบดี</td><td>กลางแจ้ง + เกมการศึกษา</td><td>ออกแบบเกม 2 ชนิด พร้อมกติกาและแนวการสังเกตพฤติกรรม</td></tr>
+            <tr><td class="day-label">ศุกร์</td><td>สรุปหน่วย</td><td>ร่างแบบบันทึกการสังเกต และโครงสรุปพัฒนาการรายสัปดาห์ 4 ด้าน</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-note">ผลลัพธ์จาก AI ทุกชิ้นถือเป็นร่างแรก ครูต้องปรับให้สอดคล้องกับเด็กในห้องเรียนจริง บริบทชุมชน และแผนหน่วยของสถานศึกษาเสมอ</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-quick-week">
+      <div class="card-head">
+        <div class="card-icon" aria-hidden="true">⚡</div>
+        <h2 class="card-title" id="h-quick-week">Prompt สำเร็จรูปที่ใช้บ่อย</h2>
+      </div>
+      <p style="font-size:var(--fs-sm);color:var(--gray-700);margin-bottom:12px">กดที่การ์ดเพื่อคัดลอก แล้วแทนที่ข้อความในวงเล็บเหลี่ยมด้วยข้อมูลของท่าน</p>
+      <div class="quick-grid">
+        <button class="quick-card" data-prompt="qw-plan"><span class="quick-card-title"><span aria-hidden="true">📋</span> แผนกิจกรรมเดี่ยว</span><span class="quick-card-sub">แบบ A · 1 กิจกรรมหลัก</span></button>
+        <button class="quick-card" data-prompt="qw-integrated"><span class="quick-card-title"><span aria-hidden="true">🌈</span> แผนบูรณาการ 6 กิจกรรม</span><span class="quick-card-sub">แบบ B · ครบทุกกิจกรรมใน 1 หน่วย</span></button>
+        <button class="quick-card" data-prompt="qw-story"><span class="quick-card-title"><span aria-hidden="true">📖</span> นิทานประกอบหน่วย</span><span class="quick-card-sub">พร้อมคำถามชวนคิดและกิจกรรมต่อยอด</span></button>
+        <button class="quick-card" data-prompt="qw-game"><span class="quick-card-title"><span aria-hidden="true">🎲</span> เกมการศึกษา</span><span class="quick-card-sub">วัสดุเหลือใช้ ปรับระดับได้</span></button>
+        <button class="quick-card" data-prompt="qw-checklist"><span class="quick-card-title"><span aria-hidden="true">📊</span> แบบตรวจสอบรายการ</span><span class="quick-card-sub">พฤติกรรมที่สังเกตได้จริง</span></button>
+        <button class="quick-card" data-prompt="qw-song"><span class="quick-card-title"><span aria-hidden="true">🎵</span> เพลงและคำคล้องจอง</span><span class="quick-card-sub">4 วรรค พร้อมท่าทางประกอบ</span></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== PANEL: FAQ ===== -->
+  <div id="panel-faq" class="section" role="tabpanel" aria-labelledby="tab-faq" tabindex="0" hidden>
+    <section class="card" aria-labelledby="h-faq">
+      <div class="card-head">
+        <div class="card-icon" aria-hidden="true">❓</div>
+        <h2 class="card-title" id="h-faq">อาการที่พบบ่อย และวิธีแก้ที่ Prompt</h2>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q"><span aria-hidden="true">•</span> AI ใช้คำว่า "แผนการสอน" หรือ "ตัวชี้วัด" แทนศัพท์ปฐมวัย</p>
+        <p class="faq-a">เพิ่มข้อกำหนดในบรรทัดท้าย Prompt ว่า <strong>"ใช้ศัพท์ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568 ใช้คำว่า แผนการจัดประสบการณ์ แทน แผนการสอน และใช้คำว่า ความสามารถผู้เรียน 4 ด้าน แทน มาตรฐานคุณลักษณะที่พึงประสงค์"</strong></p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q"><span aria-hidden="true">•</span> จุดประสงค์ K P A ไม่ครบ หรือใช้กริยาที่วัดไม่ได้</p>
+        <p class="faq-a">ระบุว่า <strong>"จุดประสงค์ต้องเหมาะกับพัฒนาการเด็กอายุ [ระบุ] ปี ใช้กริยาที่สังเกตได้ เช่น บอกได้ ชี้บอกได้ แสดงได้ เลี่ยงคำว่า เข้าใจ หรือ ตระหนัก"</strong></p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q"><span aria-hidden="true">•</span> AI ออกแบบกิจกรรมแบบระดับประถม มีคำว่า "ทดสอบ" หรือ "สอบ"</p>
+        <p class="faq-a">ระบุว่า <strong>"การประเมินใช้การสังเกตพฤติกรรมระหว่างทำกิจกรรม ร่วมกับแฟ้มสะสมงานและแบบบันทึกพัฒนาการ ไม่ใช้แบบทดสอบวัดผลสัมฤทธิ์"</strong></p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q"><span aria-hidden="true">•</span> กิจกรรมยาวเกินจริง เวลาไม่สอดคล้องกับช่วงความสนใจของเด็ก</p>
+        <p class="faq-a">ระบุว่า <strong>"กิจกรรมนี้ใช้เวลา [ระบุ] นาที เขียนขั้นตอนที่ทำได้จริง โดยคำนึงถึงช่วงความสนใจของเด็กอายุ [ระบุ] ปี"</strong> เด็กอนุบาล 1 มีช่วงความสนใจสั้นกว่าอนุบาล 3 อย่างมีนัยสำคัญ</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q"><span aria-hidden="true">•</span> เสนอสื่อที่หาไม่ได้ในโรงเรียนหรือราคาสูง</p>
+        <p class="faq-a">ระบุว่า <strong>"สื่อต้องหาได้ในชุมชนท้องถิ่น ให้ความสำคัญกับวัสดุธรรมชาติและวัสดุเหลือใช้ก่อน เรียงลำดับ ของจริง ของจำลอง รูปภาพ"</strong></p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q"><span aria-hidden="true">•</span> เนื้อหาไม่สอดคล้องกับบริบทสังคมวัฒนธรรมไทย</p>
+        <p class="faq-a">ระบุว่า <strong>"ใช้บริบทสังคมและวัฒนธรรมไทย เหมาะกับเด็กในพื้นที่ [ระบุภาคหรือจังหวัด]"</strong> และตรวจทานเนื้อหาทุกครั้งก่อนนำไปใช้กับเด็ก</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-tips">
+      <div class="card-head">
+        <div class="card-icon" aria-hidden="true">💡</div>
+        <h2 class="card-title" id="h-tips">หลักการเขียน Prompt ที่ได้ผลกับงานปฐมวัย</h2>
+      </div>
+      <ul class="tip-list">
+        <li><span aria-hidden="true">1.</span><span>ระบุ <strong>ช่วงอายุ</strong> ให้ชัด เช่น "อายุ 3–4 ปี" เพราะพัฒนาการต่างกันมากในแต่ละช่วง</span></li>
+        <li><span aria-hidden="true">2.</span><span>ใส่วลี <strong>"ใช้ศัพท์ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568"</strong> ทุกครั้ง</span></li>
+        <li><span aria-hidden="true">3.</span><span>ระบุว่า <strong>"ประเมินด้วยการสังเกต ไม่ใช้แบบทดสอบ"</strong> ทุกครั้ง</span></li>
+        <li><span aria-hidden="true">4.</span><span>กำหนดว่าต้องการสื่อจาก <strong>วัสดุธรรมชาติหรือวัสดุเหลือใช้</strong> เพื่อให้ได้ข้อเสนอที่ทำได้จริง</span></li>
+        <li><span aria-hidden="true">5.</span><span>เมื่อผลลัพธ์ยังไม่ตรงใจ ให้สั่ง <strong>"ปรับเฉพาะส่วน..."</strong> แทนการเริ่มใหม่ทั้งหมด</span></li>
+        <li><span aria-hidden="true">6.</span><span>ถือว่าผลลัพธ์เป็น <strong>ร่างแรก</strong> เสมอ ครูคือผู้ตัดสินใจขั้นสุดท้ายด้วยความรู้ด้านพัฒนาการ</span></li>
+        <li><span aria-hidden="true">7.</span><span>ไม่ใส่ <strong>ชื่อ-สกุลเด็ก ผลงาน หรือรูปถ่ายเด็ก</strong> ลงใน Prompt โดยเด็ดขาด</span></li>
+      </ul>
+    </section>
+  </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="manual-wrap">
+    <a class="manual-link" href="https://drive.google.com/file/d/1uIbYYCu2qSN_BOKdXJS-dWxNBkbcZseu/view"
+       target="_blank" rel="noopener noreferrer">
+      <span class="manual-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 6.5C10.3 5.2 7.9 4.5 4.5 4.5v13c3.4 0 5.8.7 7.5 2 1.7-1.3 4.1-2 7.5-2v-13c-3.4 0-5.8.7-7.5 2z"/>
+          <path d="M12 6.5v13"/>
+          <path d="M7 8.5c1.3.1 2.4.4 3.2.8M7 11.5c1.3.1 2.4.4 3.2.8M13.8 9.3c.8-.4 1.9-.7 3.2-.8M13.8 12.3c.8-.4 1.9-.7 3.2-.8"/>
+        </svg>
+      </span>
+      <span class="manual-text">
+        <span class="manual-title">คู่มือการใช้งาน</span>
+        <span class="manual-sub">เปิดไฟล์ PDF ใน Google Drive</span>
+      </span>
+      <span class="manual-arrow" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+      </span>
+      <span class="visually-hidden">(เปิดในแท็บใหม่)</span>
+    </a>
+    </div>
+    <strong>Gem ผู้ช่วยครูปฐมวัย อนุบาล 1–3</strong> <span class="footer-edition">(ฉบับปรับปรุง)</span><br>
+    เรียบเรียงจากหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568 · สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน กระทรวงศึกษาธิการ<br>
+    ต้นฉบับโดย เบญสิร์ยา ปานปุญญเดช · สำนักวิทยบริการและเทคโนโลยีสารสนเทศ มทร.ธัญบุรี<br>
+    ปรับปรุงโดย อาจารย์ ดร.รุ่งรัตน์ ผลสวัสดิ์ · สถาบันพัฒนามหานคร มหาวิทยาลัยนวมินทราธิราช<br>
+    เอกสารนี้เป็นสื่อสนับสนุนการปฏิบัติงาน ไม่ใช่เอกสารทางการของหน่วยงานต้นสังกัด
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     1. STORAGE ADAPTER
+     ลำดับความพยายาม: window.storage (สภาพแวดล้อม artifact)
+     → localStorage (เปิดไฟล์จากเครื่องหรือเว็บเซิร์ฟเวอร์)
+     → หน่วยความจำชั่วคราว (โหมดส่วนตัวหรือถูกบล็อก)
+     ============================================================ */
+  var Store = (function(){
+    var mem = {};
+    var hasWS = typeof window.storage === 'object' && window.storage !== null
+                && typeof window.storage.get === 'function';
+    var lsOK = (function(){
+      try { var k='__t__'; localStorage.setItem(k,'1'); localStorage.removeItem(k); return true; }
+      catch(e){ return false; }
+    })();
+    return {
+      mode: hasWS ? 'app' : (lsOK ? 'local' : 'memory'),
+      get: function(key){
+        if(hasWS){
+          return window.storage.get(key)
+            .then(function(r){ return r ? r.value : null; })
+            .catch(function(){ return null; });
+        }
+        if(lsOK){
+          try { return Promise.resolve(localStorage.getItem(key)); }
+          catch(e){ return Promise.resolve(null); }
+        }
+        return Promise.resolve(mem[key] || null);
+      },
+      set: function(key, value){
+        if(hasWS){
+          return window.storage.set(key, value).catch(function(){});
+        }
+        if(lsOK){
+          try { localStorage.setItem(key, value); } catch(e){ mem[key]=value; }
+          return Promise.resolve();
+        }
+        mem[key] = value;
+        return Promise.resolve();
+      }
+    };
+  })();
+
+  /* ============================================================
+     2. TOAST
+     ============================================================ */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
+  }
+
+  /* ============================================================
+     3. TABS — ARIA pattern + keyboard navigation
+     ============================================================ */
+  var allTabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+
+  function selectTab(tab, focusIt){
+    allTabs.forEach(function(t){
+      var selected = (t === tab);
+      t.setAttribute('aria-selected', selected ? 'true' : 'false');
+      t.tabIndex = selected ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if(panel) panel.hidden = !selected;
+    });
+    if(focusIt) tab.focus();
+    Store.set('gem:activeTab', tab.id);
+  }
+
+  allTabs.forEach(function(tab){
+    tab.addEventListener('click', function(){ selectTab(tab, false); });
+    tab.addEventListener('keydown', function(e){
+      var i = allTabs.indexOf(tab), next = null;
+      if(e.key === 'ArrowRight' || e.key === 'ArrowDown') next = allTabs[(i+1) % allTabs.length];
+      else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = allTabs[(i-1+allTabs.length) % allTabs.length];
+      else if(e.key === 'Home') next = allTabs[0];
+      else if(e.key === 'End') next = allTabs[allTabs.length-1];
+      if(next){ e.preventDefault(); selectTab(next, true); }
+    });
+  });
+
+  Store.get('gem:activeTab').then(function(id){
+    var t = id && document.getElementById(id);
+    if(t && t.getAttribute('role') === 'tab') selectTab(t, false);
+  });
+
+  /* ============================================================
+     4. FIELD HELPERS — อ่านค่าจาก data attribute ไม่ parse ข้อความที่แสดงผล
+     ============================================================ */
+  function val(id){
+    var el = document.getElementById(id);
+    return el ? String(el.value || '').trim() : '';
+  }
+  function opt(id){
+    var el = document.getElementById(id);
+    if(!el || el.selectedIndex < 0) return {age:'', name:'', text:''};
+    var o = el.options[el.selectedIndex];
+    return {
+      age: o.getAttribute('data-age') || '',
+      name: o.getAttribute('data-name') || o.text,
+      text: o.text
+    };
+  }
+  function or(v, fallback){ return v ? v : fallback; }
+
+  /* ============================================================
+     5. PROMPT BUILDERS
+     โครงสร้าง Role – Task – Context – Constraints – Format
+     ============================================================ */
+  var RULES = 'ข้อกำหนดด้านถ้อยคำ: ใช้ศัพท์ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568 ' +
+              'ใช้คำว่า "แผนการจัดประสบการณ์" "ความสามารถผู้เรียน 4 ด้าน" "ตัวบ่งชี้ความสามารถ" ' +
+              '"ประสบการณ์สำคัญ" และ "สาระที่ควรรู้" หลีกเลี่ยงคำว่า "แผนการสอน" "สาระการเรียนรู้" ' +
+              '"คาบเรียน" "รายวิชา" และคำที่เกี่ยวกับการทดสอบทุกรูปแบบ';
+
+  /* ============================================================
+     5A. IMAGE LAYER — ชั้นภาพที่ผูกกับสื่อแต่ละชนิด
+     สื่อแต่ละชนิดกำหนดหน้าที่ จำนวน สัดส่วน และข้อกำหนดของภาพ
+     Prompt ภาพเขียนเป็นภาษาอังกฤษ เพราะเครื่องมือสร้างภาพตีความได้แม่นกว่า
+     ============================================================ */
+  var IMAGE_STYLE = {
+    cartoon:   'bold-outline flat cartoon illustration, simple rounded shapes, solid colours',
+    watercolor:'soft watercolour children\'s picture-book illustration, gentle edges, warm light',
+    crayon:    'crayon and coloured-pencil illustration with a warm hand-drawn feel',
+    paper:     'paper-cut collage illustration made of layered, lightly textured paper shapes',
+    realistic: 'clean realistic illustration (not a photograph), accurate proportions, soft lighting'
+  };
+
+  var IMAGE_USE = {
+    bigbook:{ ratio:'4:3 landscape',  th:'หนังสือนิทานเล่มใหญ่' },
+    screen: { ratio:'16:9 landscape', th:'ฉายขึ้นจอหรือทีวี' },
+    card:   { ratio:'1:1 square',     th:'บัตรภาพ' },
+    poster: { ratio:'3:4 portrait',   th:'โปสเตอร์ A4' }
+  };
+
+  // ความซับซ้อนของภาพกำหนดจากช่วงอายุ ครูไม่ต้องเลือกเอง
+  var IMAGE_COMPLEXITY = {
+    '3-4':'Very simple, for ages 3–4: one main subject, plain or near-plain background, thick clear outlines, large shapes, 3–4 bright colours, no small details.',
+    '4-5':'Simple, for ages 4–5: one main subject with 1–2 supporting elements, light uncluttered background, clear outlines.',
+    '5-6':'Moderate, for ages 5–6: a complete scene with several elements is fine, but keep one clear focal point and avoid clutter.'
+  };
+
+  var IMAGE_MAP = {
+    story:{
+      th:'ภาพฉากนิทาน',
+      purpose:'sequential storybook illustrations, one scene per image',
+      count:'4–6 images, one per scene, in story order',
+      ratio:null,
+      specific:'Keep the main character IDENTICAL in every image (same face, hair, clothing and colours). Character description to use in every image: [PASTE CHARACTER DESCRIPTION HERE]',
+      list:'[PASTE SCENE LIST HERE — one scene per line]',
+      ask:'ท้ายนิทาน ให้เขียนเพิ่ม 2 ส่วนเป็นภาษาอังกฤษ สำหรับนำไปสร้างภาพประกอบ\n' +
+          '(ก) Character description: รูปลักษณ์ตัวละครหลัก 1–2 ประโยค ระบุหน้าตา ทรงผม เสื้อผ้า และสี\n' +
+          '(ข) Scene list: รายการฉาก 4–6 ฉาก บรรทัดละ 1 ฉาก บรรยายสิ่งที่ปรากฏในภาพ ไม่ใส่บทพูด'
+    },
+    song:{
+      th:'บัตรภาพท่าทางประกอบเพลง',
+      purpose:'action cue cards, each showing ONE movement from a children\'s song',
+      count:'one image per movement (about 4–8), in song order',
+      ratio:null,
+      specific:'Use the same friendly child-like cartoon character on every card. Full body visible, performing one clear movement; small motion lines are allowed.',
+      list:'[PASTE MOVEMENT LIST HERE — one movement per line]',
+      ask:'ท้ายเพลง ให้สรุป Movement list เป็นภาษาอังกฤษ บรรทัดละ 1 ท่า เรียงตามลำดับในเพลง สำหรับนำไปสร้างบัตรภาพท่าทาง'
+    },
+    game:{
+      th:'บัตรภาพเกมการศึกษา',
+      purpose:'educational game picture cards',
+      count:'8–12 cards',
+      ratio:'1:1 square',
+      composition:'One single object per card, centred, filling about two-thirds of the frame, on a plain white background with thick clear outlines. Keep this for every age group so cards stay easy to compare.',
+      specific:'Each card shows ONE object centred on a plain white background. All cards share identical style, scale and line weight. Objects must be easy to tell apart at a glance, and the feature used for matching, sorting or sequencing (colour, shape, size, category, order) must be clearly visible.',
+      list:'[PASTE CARD LIST HERE — one object per line]',
+      ask:'ท้ายผลลัพธ์ ให้สรุป Card list เป็นภาษาอังกฤษ บรรทัดละ 1 บัตร ระบุวัตถุในบัตร และคุณลักษณะที่ใช้จับคู่ จัดหมวดหมู่ หรือเรียงลำดับ'
+    },
+    art:{
+      th:'ภาพขั้นตอนกิจกรรมศิลปะ',
+      purpose:'step-by-step process illustrations of a children\'s art activity',
+      count:'3–4 images, one per step',
+      ratio:null,
+      specific:'Show only the PROCESS: children\'s hands, the materials, and the action at that step. Do NOT show a finished or polished artwork, so children are not led to copy a model.',
+      list:'[PASTE STEP LIST HERE — one step per line]',
+      ask:'ท้ายผลลัพธ์ ให้สรุป Step list เป็นภาษาอังกฤษ 3–4 ขั้น บรรทัดละ 1 ขั้น บรรยายมือ วัสดุ และการกระทำในขั้นนั้น ไม่บรรยายผลงานที่เสร็จสมบูรณ์'
+    },
+    outdoor:{
+      th:'แผนผังกิจกรรมกลางแจ้ง (สื่อสำหรับครู)',
+      purpose:'simple top-down play-area layout diagram for the teacher',
+      count:'1–2 images, one per game',
+      ratio:'4:3 landscape',
+      composition:'Clean, uncluttered teacher diagram with generous white space and a clear visual hierarchy.',
+      specific:'Bird\'s-eye view of the play area with equipment positions, start and finish points, and arrows for movement direction. Represent children as simple round icons, not detailed figures.',
+      list:'[PASTE LAYOUT DESCRIPTION HERE]',
+      ask:'ท้ายผลลัพธ์ ให้เขียน Layout description เป็นภาษาอังกฤษ บรรยายการจัดพื้นที่ ตำแหน่งอุปกรณ์ และทิศทางการเคลื่อนที่ของแต่ละกิจกรรม'
+    },
+    question:{
+      th:'ภาพกระตุ้นการสนทนา',
+      purpose:'one rich discussion picture for kindergarten circle time',
+      count:'1 image',
+      ratio:null,
+      specific:'A single scene with several distinct, nameable details (people, animals, objects, actions) that children can point to and talk about. Include one small surprising detail to spark questions.',
+      list:'[PASTE SCENE DESCRIPTION HERE]',
+      ask:'ท้ายผลลัพธ์ ให้เขียน Scene description เป็นภาษาอังกฤษ 1 ย่อหน้า บรรยายฉากที่มีรายละเอียดหลายจุดให้เด็กชี้และพูดถึงได้ สอดคล้องกับชุดคำถาม'
+    },
+    corner:{
+      th:'ป้ายภาพประจำมุมประสบการณ์',
+      purpose:'picture signs for a kindergarten learning corner',
+      count:'3–5 signs: one corner-name icon plus 2–4 picture rule signs',
+      ratio:null,
+      composition:'One simple pictogram-like image per sign on a plain light background, readable from across the classroom.',
+      specific:'Signs must communicate meaning WITHOUT reading: one simple icon for the corner, and one clear action per rule sign (for example: tidy up, take turns, use a quiet voice).',
+      list:'[PASTE SIGN LIST HERE — one sign per line]',
+      ask:'ท้ายผลลัพธ์ ให้สรุป Sign list เป็นภาษาอังกฤษ บรรทัดละ 1 ป้าย ประกอบด้วยป้ายชื่อมุม 1 ป้าย และป้ายกติกาแบบภาพ 2–4 ป้าย'
+    }
+  };
+
+  // แปลงคำเตือนในหน้าเครื่องมือให้เป็นข้อกำหนดในตัว Prompt
+  var IMAGE_RULES = [
+    'NO text, letters, numbers, captions or signage anywhere in the image. The teacher will add Thai text later.',
+    'Original characters only. No copyrighted, branded or well-known characters.',
+    'Do not depict real, identifiable children. Use generic illustrated characters.',
+    'Anatomically correct people and animals: correct number of fingers, legs, eyes and ears.',
+    'Thai cultural context where relevant: clothing, homes, food, plants and landscapes found in Thailand.',
+    'Gentle, safe and friendly imagery for ages 3–6. Nothing frightening, violent or sad in tone.',
+    'Identical art style, colour palette and line weight across every image in the set.',
+    'Each image must be clear enough for a child to point to, name, sort or sequence, so it can double as observation material.'
+  ];
+
+  function imageOn(){
+    var t = document.getElementById('img-toggle');
+    return !!(t && t.checked);
+  }
+
+  function buildImagePrompt(){
+    var type  = val('m-type');
+    var spec  = IMAGE_MAP[type] || IMAGE_MAP.story;
+    var lv    = opt('m-level');
+    var use   = IMAGE_USE[val('img-use')] || IMAGE_USE.bigbook;
+    var ratio = spec.ratio || use.ratio;
+    var style = IMAGE_STYLE[val('img-style')] || IMAGE_STYLE.cartoon;
+    var styleTh = opt('img-style').text;
+    var unit  = or(val('m-unit'), '[ระบุหน่วย]');
+
+    var th =
+      'คำอธิบาย (ภาษาไทย)\n' +
+      'Prompt นี้ใช้สร้าง' + spec.th + ' หน่วย "' + unit + '" สำหรับ' + lv.name + ' อายุ ' + lv.age + ' ปี\n' +
+      'ลักษณะภาพ: ' + styleTh + ' · ' +
+      (spec.ratio
+        ? 'สัดส่วน ' + ratio + ' (กำหนดตามชนิดสื่อนี้โดยอัตโนมัติ ไม่ใช้ค่าการนำไปใช้ที่เลือก)'
+        : 'การนำไปใช้: ' + use.th + ' · สัดส่วน ' + ratio) + '\n' +
+      'ก่อนใช้ ให้แทนที่ข้อความ [PASTE ...] ด้วยรายการภาพจาก Prompt ชุดที่ 1\n' +
+      'คัดลอกตั้งแต่บรรทัด "Create" ลงไป ไปวางในเครื่องมือสร้างภาพ\n' +
+      '────────────────────\n\n';
+
+    var en =
+      'Create ' + spec.purpose + ' for a Thai kindergarten classroom.\n\n' +
+      'Learning unit theme (Thai): ' + unit + '\n' +
+      'Audience: children aged ' + lv.age + ' years\n' +
+      'Quantity: ' + spec.count + '\n' +
+      'Aspect ratio: ' + ratio + '\n' +
+      'Art style: ' + style + '. Keep this exact style for every image in this set and across the whole learning unit.\n\n' +
+      'Composition: ' + (spec.composition || IMAGE_COMPLEXITY[lv.age]) + '\n\n' +
+      'Specific requirements: ' + spec.specific + '\n\n' +
+      'Rules:\n- ' + IMAGE_RULES.join('\n- ') + '\n\n' +
+      'Images to create:\n' + spec.list;
+
+    return th + en;
+  }
+
+  /* ============================================================
+     5B. PROMPT BUILDERS
+     ============================================================ */
+  var builders = {
+    plan: function(){
+      var lv = opt('p-level');
+      return 'Role: คุณคือผู้เชี่ยวชาญด้านการออกแบบแผนการจัดประสบการณ์ระดับปฐมวัย ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568\n\n' +
+      'Task: ออกแบบแผนการจัดประสบการณ์ หน่วย "' + or(val('p-unit'),'[ระบุหน่วย]') + '" ' +
+      'เรื่อง "' + or(val('p-topic'),'[ระบุเรื่อง]') + '" กิจกรรม' + val('p-activity') + '\n\n' +
+      'Context: ' + lv.name + ' อายุ ' + lv.age + ' ปี จำนวน ' + or(val('p-students'),'25') + ' คน ' +
+      'เวลา ' + val('p-time') +
+      (val('p-special') ? '\nเงื่อนไขพิเศษ: ' + val('p-special') : '') + '\n' +
+      'มุ่งพัฒนาความสามารถผู้เรียน' + val('p-domain') + '\n\n' +
+      'แผนต้องมีองค์ประกอบครบ 9 ส่วน\n' +
+      '1) ข้อมูลพื้นฐาน (หน่วย เรื่อง ระดับชั้น อายุ จำนวนเด็ก เวลา ประเภทกิจกรรมหลัก)\n' +
+      '2) ความสามารถผู้เรียนที่มุ่งพัฒนา พร้อมตัวบ่งชี้ความสามารถตามช่วงอายุ\n' +
+      '3) จุดประสงค์ K P A ใช้กริยาที่สังเกตได้ เช่น บอกได้ ชี้บอกได้ แสดงได้ เลี่ยงคำว่า "เข้าใจ"\n' +
+      '4) ประสบการณ์สำคัญ และสาระที่ควรรู้\n' +
+      '5) ขั้นตอนกิจกรรม แยกขั้นนำ ขั้นดำเนินกิจกรรม ขั้นสรุป พร้อมบทบาทครูและบทบาทเด็ก\n' +
+      '6) สื่อและแหล่งเรียนรู้ เรียงลำดับ ของจริง ของจำลอง รูปภาพ สัญลักษณ์ เลือกวัสดุธรรมชาติหรือวัสดุเหลือใช้ก่อน\n' +
+      '7) การประเมินพัฒนาการ ใช้การสังเกตพฤติกรรมระหว่างทำกิจกรรม ไม่ใช้แบบทดสอบ\n' +
+      '8) บันทึกหลังจัดกิจกรรม เว้นช่องสำหรับครูกรอกภายหลัง\n' +
+      '9) ช่องลายมือชื่อครูผู้สอน หัวหน้าสายชั้น และผู้บริหาร\n\n' +
+      RULES + '\n\n' +
+      'Format: ' + val('p-format') + ' ใช้ภาษาทางการ เหมาะกับเอกสารของสถานศึกษา';
+    },
+
+    planb: function(){
+      var lv = opt('pb-level');
+      return 'Role: คุณคือครูปฐมวัยผู้เชี่ยวชาญการจัดประสบการณ์แบบบูรณาการ ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568\n\n' +
+      'Task: ออกแบบแผนการจัดประสบการณ์บูรณาการ หน่วย "' + or(val('pb-unit'),'[ระบุหน่วย]') + '" ครบทั้ง 6 กิจกรรมหลัก ' +
+      'ได้แก่ เคลื่อนไหวและจังหวะ เสริมประสบการณ์ ศิลปะสร้างสรรค์ การเล่นตามมุม กลางแจ้ง และเกมการศึกษา\n\n' +
+      'Context: ' + lv.name + ' อายุ ' + lv.age + ' ปี จำนวน ' + or(val('pb-students'),'20') + ' คน ' + val('pb-time') + '\n\n' +
+      'แต่ละกิจกรรมหลักต้องระบุ\n' +
+      '- จุดประสงค์ K P A ใช้กริยาที่สังเกตได้ เลี่ยงคำว่า "เข้าใจ"\n' +
+      '- วิธีดำเนินกิจกรรม พร้อมบทบาทครูและบทบาทเด็กที่ชัดเจน\n' +
+      '- สื่อที่ใช้ เน้นของจริงและวัสดุที่หาได้ในชุมชน\n' +
+      '- วิธีประเมินพัฒนาการด้วยการสังเกต\n' +
+      '- ความสามารถผู้เรียน 4 ด้านที่กิจกรรมนั้นเชื่อมโยง\n\n' +
+      RULES + '\n\n' +
+      'Format: แยกแต่ละกิจกรรมเป็นหัวข้อชัดเจน นำเสนอเป็นข้อย่อย ความยาวรวมไม่เกิน 2 หน้า A4';
+    },
+
+    media: function(){
+      var lv = opt('m-level');
+      var unit = or(val('m-unit'),'[ระบุหน่วย]');
+      var age = lv.age;
+      var map = {
+        story: {
+          task: 'เขียนนิทานสั้นประกอบหน่วย "' + unit + '"',
+          fmt: 'Format: บทนิทานความยาว 10–15 ประโยค ใช้ภาษาเรียบง่าย ประโยคสั้น เหมาะกับการเล่าปากเปล่าในกิจกรรมวงกลม ท้ายเรื่องมีคำถามชวนคิด 3 ข้อ และกิจกรรมต่อยอด 1 กิจกรรม'
+        },
+        song: {
+          task: 'แต่งเพลงหรือคำคล้องจอง หน่วย "' + unit + '" สำหรับกิจกรรมเคลื่อนไหวและจังหวะ',
+          fmt: 'Format: เพลง 4 วรรค วรรคละ 2 บรรทัด ระบุท่าทางประกอบในวงเล็บ ใช้คำง่ายที่เด็กอายุ ' + age + ' ปีออกเสียงได้'
+        },
+        game: {
+          task: 'ออกแบบเกมการศึกษา หน่วย "' + unit + '" เน้นทักษะ [จับคู่ / จัดหมวดหมู่ / เรียงลำดับ]',
+          fmt: 'Format: ชื่อเกม จุดประสงค์ K P A อุปกรณ์จากวัสดุเหลือใช้ วิธีเล่น วิธีเพิ่มและลดระดับความยาก และแนวการสังเกตพฤติกรรม ความยาวไม่เกิน 1 หน้า A4'
+        },
+        art: {
+          task: 'ออกแบบกิจกรรมศิลปะสร้างสรรค์ หน่วย "' + unit + '" เทคนิค [วาดภาพ / ปั้น / ฉีกตัดปะ / ประดิษฐ์]',
+          fmt: 'Format: ขั้นตอนละเอียด รายการวัสดุ เน้นวัสดุธรรมชาติและวัสดุเหลือใช้ พร้อมแนวการสังเกตพฤติกรรม ความยาวไม่เกิน 1 หน้า A4'
+        },
+        outdoor: {
+          task: 'ออกแบบกิจกรรมกลางแจ้ง หน่วย "' + unit + '" เน้นกล้ามเนื้อมัดใหญ่และทักษะทางสังคม',
+          fmt: 'Format: กิจกรรม 2 แบบ คือเกมพื้นบ้าน 1 เกม และการสำรวจธรรมชาติ 1 กิจกรรม ระบุอุปกรณ์ กติกา และแนวการสังเกต ความยาวไม่เกิน 1 หน้า A4'
+        },
+        question: {
+          task: 'ออกแบบชุดคำถามปลายเปิดสำหรับกิจกรรมวงกลม หน่วย "' + unit + '"',
+          fmt: 'Format: คำถาม 5–8 ข้อ เรียงจากง่ายไปยาก ระบุจุดมุ่งหมายของแต่ละคำถาม ความยาวไม่เกิน 1 หน้า A4'
+        },
+        corner: {
+          task: 'ออกแบบสื่อมุมประสบการณ์ หน่วย "' + unit + '" มุม [บ้าน / ร้านค้า / หนังสือ / วิทยาศาสตร์]',
+          fmt: 'Format: รายการสื่อในมุม คำแนะนำครูสำหรับการสังเกต และแบบบันทึกพฤติกรรมการเล่น ความยาวไม่เกิน 1 หน้า A4'
+        }
+      };
+      var m = map[val('m-type')] || map.story;
+      var imgSpec = IMAGE_MAP[val('m-type')] || IMAGE_MAP.story;
+      return 'Role: คุณคือครูปฐมวัยผู้มีประสบการณ์ในการผลิตสื่อการจัดประสบการณ์\n\n' +
+      'Task: ' + m.task + '\n\n' +
+      'Context: ' + lv.name + ' อายุ ' + age + ' ปี เชื่อมโยงความสามารถผู้เรียน' + val('m-domain') + '\n' +
+      'เนื้อหาต้องสอดคล้องกับบริบทสังคมและวัฒนธรรมไทย และใช้วัสดุที่หาได้ในชุมชน\n\n' +
+      RULES + '\n\n' + m.fmt +
+      (imageOn() ? '\n\nส่วนเพิ่มสำหรับภาพประกอบ\n' + imgSpec.ask : '');
+    },
+
+    assess: function(){
+      var lv = opt('a-level');
+      var act = or(val('a-activity'),'[ระบุกิจกรรม]');
+      var dom = val('a-domain');
+      var head = 'Role: คุณคือครูปฐมวัยผู้เชี่ยวชาญการประเมินพัฒนาการเด็ก ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568\n\n';
+      var ctx = 'Context: ' + lv.name + ' อายุ ' + lv.age + ' ปี ความสามารถผู้เรียนที่ประเมิน: ' + dom + '\n\n';
+      var map = {
+        checklist:
+          'Task: สร้างแบบตรวจสอบรายการ (Checklist) สำหรับ "' + act + '"\n\n' + ctx +
+          'ระบุรายการพฤติกรรม 8–10 ข้อ จำแนกตามความสามารถผู้เรียน 4 ด้าน มีช่องบันทึก ทำได้ / กำลังพัฒนา / ยังไม่ปรากฏ\n\n' +
+          RULES + '\n\nFormat: ตารางประเมิน ใช้ภาษาพฤติกรรมที่ครูสังเกตได้จริงในห้องเรียน ความยาวไม่เกิน 1 หน้า A4',
+        record4:
+          'Task: สร้างแบบบันทึกพัฒนาการรายบุคคล ครอบคลุมความสามารถผู้เรียน 4 ด้าน สำหรับ "' + act + '"\n\n' + ctx +
+          'แต่ละด้านมีรายการสังเกต 3 ข้อ รวม 12 ข้อ มีช่องบันทึก ทำได้ / กำลังพัฒนา / ยังไม่ปรากฏ และช่องหมายเหตุ\n\n' +
+          RULES + '\n\nFormat: ตารางแยกตาม 4 ด้าน ใช้ภาษาพฤติกรรมที่สังเกตได้ ความยาวไม่เกิน 1 หน้า A4',
+        rubric3:
+          'Task: สร้างเกณฑ์การประเมินพัฒนาการ 3 ระดับ สำหรับ "' + act + '"\n\n' + ctx +
+          'เกณฑ์ประกอบด้วย ดี (3) พอใช้ (2) ควรส่งเสริม (1) แต่ละระดับต้องบรรยายพฤติกรรมที่สังเกตได้อย่างเป็นรูปธรรม เลี่ยงคำนามธรรม เช่น "ดีมาก"\n\n' +
+          RULES + '\n\nFormat: ตาราง 4–5 รายการประเมิน คูณ 3 ระดับ ความยาวไม่เกิน 1 หน้า A4',
+        portfolio:
+          'Task: ออกแบบเกณฑ์การคัดเลือกชิ้นงานลงแฟ้มสะสมงาน หน่วย "' + act + '"\n\n' + ctx +
+          'ระบุเกณฑ์คัดเลือกชิ้นงาน 5–7 รายการ วิธีบันทึกร่องรอยพัฒนาการจากชิ้นงาน และคำถามสะท้อนคิดที่ใช้กับเด็กได้\n\n' +
+          RULES + '\n\nFormat: ข้อย่อย ใช้ภาษาที่เด็กเข้าใจได้ในส่วนคำถามสะท้อนคิด ความยาวไม่เกิน 1 หน้า A4',
+        corner:
+          'Task: สร้างแบบบันทึกการสังเกตพฤติกรรมในมุมเล่น กิจกรรม "' + act + '"\n\n' + ctx +
+          'ระบุรายการสังเกต 6–8 ข้อ เน้นพฤติกรรมการเล่นตามวัย มีช่องบันทึกวันที่และหมายเหตุ\n\n' +
+          RULES + '\n\nFormat: ตารางรายบุคคล รองรับเด็ก 20–25 คน ความยาวไม่เกิน 1 หน้า A4',
+        report:
+          'Task: เขียนรายงานพัฒนาการรายบุคคลสำหรับผู้ปกครอง จากกิจกรรม "' + act + '"\n\n' + ctx +
+          'ใช้ชื่อสมมติ เช่น "เด็กหญิง ก." ห้ามใส่ชื่อจริงของเด็ก\n' +
+          'รายงานครอบคลุมความสามารถผู้เรียน 4 ด้าน ใช้ภาษาเชิงบวก ให้กำลังใจ และเสนอแนวทางส่งเสริมต่อที่บ้าน\n\n' +
+          RULES + '\n\nFormat: 1 ย่อหน้าต่อด้าน ภาษาสุภาพเข้าใจง่าย ไม่ใช้ศัพท์วิชาการ ความยาว 1 หน้า A4'
+      };
+      return head + (map[val('a-type')] || map.checklist);
+    }
+  };
+
+  /* ============================================================
+     6. READY-MADE PROMPTS — เก็บรวมไว้ที่เดียว แก้ไขง่าย
+     ============================================================ */
+  var PROMPTS = {
+    'qa-music':
+      'Role: คุณคือครูปฐมวัย ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568\n\n' +
+      'Task: แต่งเพลงและคำคล้องจอง หน่วย "[ระบุหน่วย]" สำหรับกิจกรรมเคลื่อนไหวและจังหวะ\n\n' +
+      'Context: [อนุบาล 1/2/3] อายุ [ระบุ] ปี จำนวน [ระบุ] คน เวลา [ระบุ] นาที\n' +
+      'เชื่อมโยงความสามารถผู้เรียนด้านที่ 1 สุขภาวะทางกาย และด้านที่ 2 อารมณ์ จิตใจ และสังคม\n\n' +
+      RULES + '\n\n' +
+      'Format: เพลง 4 วรรค วรรคละ 2 บรรทัด ระบุท่าทางประกอบในวงเล็บ ใช้คำง่ายเหมาะกับเด็กอายุ [ระบุ] ปี',
+
+    'qa-exp':
+      'Role: คุณคือครูปฐมวัย ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568\n\n' +
+      'Task: ออกแบบกิจกรรมเสริมประสบการณ์ หน่วย "[ระบุหน่วย]" เรื่อง "[ระบุเรื่อง]" พร้อมชุดคำถามปลายเปิดสำหรับกิจกรรมวงกลม\n\n' +
+      'Context: [อนุบาล 1/2/3] อายุ [ระบุ] ปี จำนวน [ระบุ] คน เวลา [ระบุ] นาที เชื่อมโยงความสามารถผู้เรียนด้านที่ 4 สติปัญญา\n\n' +
+      RULES + '\n\n' +
+      'Format: แยกขั้นนำ ขั้นดำเนินกิจกรรม ขั้นสรุป ระบุบทบาทครูและเด็ก พร้อมคำถามปลายเปิด 5 ข้อ ความยาวไม่เกิน 1 หน้า A4',
+
+    'qa-art':
+      'Role: คุณคือครูปฐมวัย ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568\n\n' +
+      'Task: ออกแบบกิจกรรมศิลปะสร้างสรรค์ หน่วย "[ระบุหน่วย]" เทคนิค [วาดภาพ / ปั้น / ฉีกตัดปะ]\n\n' +
+      'Context: [อนุบาล 1/2/3] อายุ [ระบุ] ปี จำนวน [ระบุ] คน เวลา [ระบุ] นาที เชื่อมโยงด้านที่ 2 และด้านที่ 4\n\n' +
+      RULES + '\n\n' +
+      'Format: ขั้นตอนละเอียด รายการวัสดุโดยเน้นวัสดุธรรมชาติและวัสดุเหลือใช้ พร้อมแนวการสังเกตพฤติกรรม ความยาวไม่เกิน 1 หน้า A4',
+
+    'qa-corner':
+      'Role: คุณคือครูปฐมวัย ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568\n\n' +
+      'Task: ออกแบบมุมประสบการณ์และสื่อในมุม สำหรับกิจกรรมการเล่นตามมุม หน่วย "[ระบุหน่วย]"\n\n' +
+      'Context: [อนุบาล 1/2/3] อายุ [ระบุ] ปี มุม [บ้าน / ร้านค้า / หนังสือ] เชื่อมโยงด้านที่ 2 และด้านที่ 3\n\n' +
+      RULES + '\n\n' +
+      'Format: รายการสื่อในมุม คำแนะนำครูสำหรับการสังเกต และแบบบันทึกพฤติกรรมการเล่น ความยาวไม่เกิน 1 หน้า A4',
+
+    'qa-outdoor':
+      'Role: คุณคือครูปฐมวัย ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568\n\n' +
+      'Task: ออกแบบกิจกรรมกลางแจ้ง หน่วย "[ระบุหน่วย]" เน้นกล้ามเนื้อมัดใหญ่และทักษะทางสังคม\n\n' +
+      'Context: [อนุบาล 1/2/3] อายุ [ระบุ] ปี จำนวน [ระบุ] คน เวลา [ระบุ] นาที เชื่อมโยงด้านที่ 1 สุขภาวะทางกาย\n\n' +
+      RULES + '\n\n' +
+      'Format: กิจกรรม 2 แบบ คือเกมพื้นบ้าน 1 เกม และการสำรวจธรรมชาติ 1 กิจกรรม ระบุอุปกรณ์ กติกา และแนวการสังเกต ความยาวไม่เกิน 1 หน้า A4',
+
+    'qa-game':
+      'Role: คุณคือครูปฐมวัย ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568\n\n' +
+      'Task: ออกแบบเกมการศึกษา หน่วย "[ระบุหน่วย]" เน้นทักษะ [จับคู่ / จัดหมวดหมู่ / เรียงลำดับ]\n\n' +
+      'Context: [อนุบาล 1/2/3] อายุ [ระบุ] ปี เล่นเป็นกลุ่ม 2–4 คน เวลา [ระบุ] นาที เชื่อมโยงด้านที่ 4 สติปัญญา\n\n' +
+      RULES + '\n\n' +
+      'Format: ชื่อเกม จุดประสงค์ K P A อุปกรณ์จากวัสดุเหลือใช้ วิธีเล่น วิธีเพิ่มและลดระดับความยาก และแนวการสังเกตพฤติกรรม ความยาวไม่เกิน 1 หน้า A4',
+
+    'qw-plan':
+      'Role: คุณคือผู้เชี่ยวชาญด้านการออกแบบแผนการจัดประสบการณ์ระดับปฐมวัย ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568\n\n' +
+      'Task: ออกแบบแผนการจัดประสบการณ์ หน่วย "[ระบุหน่วย]" เรื่อง "[ระบุเรื่อง]" กิจกรรม [ระบุกิจกรรมหลัก]\n\n' +
+      'Context: [อนุบาล 1/2/3] อายุ [ระบุ] ปี จำนวน [ระบุ] คน เวลา [ระบุ] นาที มุ่งพัฒนาความสามารถผู้เรียนด้านที่ [ระบุ]\n\n' +
+      'แผนต้องมี ความสามารถผู้เรียนและตัวบ่งชี้ / จุดประสงค์ K P A / ประสบการณ์สำคัญและสาระที่ควรรู้ / ' +
+      'ขั้นตอนกิจกรรมพร้อมบทบาทครูและเด็ก / สื่อเรียงจากของจริงไปสัญลักษณ์ / การประเมินด้วยการสังเกต / ' +
+      'บันทึกหลังจัดกิจกรรม / ช่องลายมือชื่อ\n\n' +
+      RULES + '\n\n' +
+      'Format: ตาราง 2 คอลัมน์ ภาษาทางการ ความยาวไม่เกิน 1 หน้า A4',
+
+    'qw-integrated':
+      'Role: คุณคือครูปฐมวัยผู้เชี่ยวชาญการจัดประสบการณ์แบบบูรณาการ ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568\n\n' +
+      'Task: ออกแบบแผนการจัดประสบการณ์บูรณาการ หน่วย "[ระบุหน่วย]" ครบทั้ง 6 กิจกรรมหลัก\n\n' +
+      'Context: [อนุบาล 1/2/3] อายุ [ระบุ] ปี จำนวน [ระบุ] คน [ระบุจำนวนช่วงกิจกรรมและเวลา]\n\n' +
+      'แต่ละกิจกรรมระบุ จุดประสงค์ K P A / วิธีดำเนินกิจกรรมพร้อมบทบาทครูและเด็ก / สื่อ / ' +
+      'การประเมินด้วยการสังเกต / ความสามารถผู้เรียน 4 ด้านที่เชื่อมโยง\n\n' +
+      RULES + '\n\n' +
+      'Format: แยกแต่ละกิจกรรมเป็นหัวข้อ นำเสนอเป็นข้อย่อย ความยาวรวมไม่เกิน 2 หน้า A4',
+
+    'qw-story':
+      'Role: คุณคือครูปฐมวัย ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568\n\n' +
+      'Task: เขียนนิทานสั้น หัวข้อ "[ระบุหัวข้อ]" สำหรับ [อนุบาล 1/2/3] อายุ [ระบุ] ปี\n\n' +
+      'Context: มุ่งส่งเสริมความสามารถผู้เรียนด้านที่ [ระบุ]\n' +
+      'นิทานต้องมี ตัวละครที่เด็กวัยนี้เข้าใจ / เนื้อหาเชื่อมโยงหน่วยการเรียนรู้ / คุณธรรมที่แทรกอย่างเป็นธรรมชาติ / ' +
+      'คำถามชวนคิดท้ายเรื่อง 3 ข้อ / กิจกรรมต่อยอด 1 กิจกรรม\n' +
+      'เนื้อหาสอดคล้องกับบริบทสังคมและวัฒนธรรมไทย\n\n' +
+      RULES + '\n\n' +
+      'Format: ความยาว 10–15 ประโยค ภาษาเรียบง่าย ประโยคสั้น เหมาะกับการเล่าปากเปล่าในกิจกรรมวงกลม',
+
+    'qw-game':
+      'Role: คุณคือครูปฐมวัย ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568\n\n' +
+      'Task: ออกแบบเกมการศึกษา หน่วย "[ระบุหน่วย]" เน้นทักษะ [จับคู่ / จัดหมวดหมู่ / เรียงลำดับ]\n\n' +
+      'Context: [อนุบาล 1/2/3] อายุ [ระบุ] ปี เล่นเป็นกลุ่ม 2–4 คน เชื่อมโยงด้านที่ 4 สติปัญญา\n\n' +
+      'เกมต้องมี ชื่อเกมและจุดประสงค์ K P A / อุปกรณ์จากวัสดุเหลือใช้ / วิธีเล่นแบบกึ่งอิสระ / ' +
+      'วิธีเพิ่มและลดระดับความยากรายบุคคล / แนวการสังเกตพฤติกรรม\n\n' +
+      RULES + '\n\n' +
+      'Format: ข้อย่อย ความยาวไม่เกิน 1 หน้า A4',
+
+    'qw-checklist':
+      'Role: คุณคือครูปฐมวัยผู้เชี่ยวชาญการประเมินพัฒนาการ ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568\n\n' +
+      'Task: สร้างแบบตรวจสอบรายการ (Checklist) สำหรับหน่วย "[ระบุหน่วย]" กิจกรรม "[ระบุกิจกรรม]"\n\n' +
+      'Context: [อนุบาล 1/2/3] อายุ [ระบุ] ปี ความสามารถผู้เรียนที่ประเมิน [ระบุ]\n\n' +
+      'ระบุรายการพฤติกรรม 8–10 ข้อ จำแนกตามความสามารถผู้เรียน 4 ด้าน มีช่องบันทึก ทำได้ / กำลังพัฒนา / ยังไม่ปรากฏ\n\n' +
+      RULES + '\n\n' +
+      'Format: ตารางประเมิน ใช้ภาษาพฤติกรรมที่ครูสังเกตได้จริง ความยาวไม่เกิน 1 หน้า A4',
+
+    'qw-song':
+      'Role: คุณคือครูปฐมวัย ตามหลักสูตรการศึกษาปฐมวัย พุทธศักราช 2568\n\n' +
+      'Task: แต่งเพลงหรือคำคล้องจอง หน่วย "[ระบุหน่วย]" สำหรับกิจกรรมเคลื่อนไหวและจังหวะ\n\n' +
+      'Context: [อนุบาล 1/2/3] อายุ [ระบุ] ปี เชื่อมโยงด้านที่ 1 สุขภาวะทางกาย และด้านที่ 2 อารมณ์ จิตใจ และสังคม\n\n' +
+      RULES + '\n\n' +
+      'Format: เพลง 4 วรรค วรรคละ 2 บรรทัด ระบุท่าทางประกอบในวงเล็บ ใช้คำง่าย'
+  };
+
+  /* ============================================================
+     7. CLIPBOARD
+     ============================================================ */
+  var PLACEHOLDERS = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.prompt-box'), function(box){
+    PLACEHOLDERS[box.id] = box.innerHTML;
+  });
+
+  function isEmptyBox(box){
+    return !!box.querySelector('.prompt-placeholder');
+  }
+
+  function clearBox(box){
+    if(!box) return false;
+    if(isEmptyBox(box)) return false;
+    box.innerHTML = PLACEHOLDERS[box.id] ||
+      '<span class="prompt-placeholder">กรอกข้อมูลด้านบน แล้วกดสร้าง Prompt</span>';
+    return true;
+  }
+
+  function copy(text){
+    if(!text) return;
+    var done = function(){ toast('คัดลอก Prompt แล้ว นำไปวางในเครื่องมือ AI ได้ทันที'); };
+    var fallback = function(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly','');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ toast('คัดลอกอัตโนมัติไม่สำเร็จ กรุณาเลือกข้อความแล้วกด Ctrl+C'); }
+      document.body.removeChild(ta);
+    };
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ============================================================
+     8. EVENT DELEGATION
+     ============================================================ */
+  document.addEventListener('click', function(e){
+    var gen = e.target.closest('[data-gen]');
+    if(gen){
+      var key = gen.getAttribute('data-gen');
+      var box = document.getElementById(key + '-prompt');
+      if(builders[key] && box){
+        box.textContent = builders[key]();
+        if(key === 'media' && imageOn()){
+          document.getElementById('image-prompt').textContent = buildImagePrompt();
+          toast('สร้าง Prompt แล้ว 2 ชุด คือสื่อและภาพประกอบ');
+        } else {
+          toast('สร้าง Prompt แล้ว ตรวจทานก่อนคัดลอก');
+        }
+      }
+      return;
+    }
+
+    var cp = e.target.closest('[data-copy]');
+    if(cp){
+      var target = document.getElementById(cp.getAttribute('data-copy'));
+      if(!target) return;
+      if(isEmptyBox(target)){
+        toast('กรุณากดสร้าง Prompt ก่อนคัดลอก');
+        return;
+      }
+      copy(target.textContent);
+      return;
+    }
+
+    var cl = e.target.closest('[data-clear]');
+    if(cl){
+      var clearId = cl.getAttribute('data-clear');
+      var clearTarget = document.getElementById(clearId);
+      if(!clearTarget) return;
+      var cleared = clearBox(clearTarget);
+      // Prompt ภาพผูกกับ Prompt สื่อ ล้างสื่อแล้วต้องล้างภาพด้วย ไม่ให้เหลือภาพที่ไม่มีสื่อรองรับ
+      if(clearId === 'media-prompt'){
+        cleared = clearBox(document.getElementById('image-prompt')) || cleared;
+      }
+      if(cleared){
+        toast(clearId === 'media-prompt' && imageOn()
+          ? 'ล้าง Prompt สื่อและ Prompt ภาพแล้ว'
+          : 'ล้าง Prompt แล้ว กรอกข้อมูลใหม่แล้วกดสร้างได้เลย');
+        clearTarget.scrollIntoView({block:'nearest'});
+      } else {
+        toast('ยังไม่มี Prompt ให้ล้าง');
+      }
+      return;
+    }
+
+    var pr = e.target.closest('[data-prompt]');
+    if(pr){
+      copy(PROMPTS[pr.getAttribute('data-prompt')] || '');
+      return;
+    }
+
+    var chk = e.target.closest('[data-chk]');
+    if(chk){
+      var on = chk.getAttribute('aria-checked') === 'true';
+      chk.setAttribute('aria-checked', on ? 'false' : 'true');
+      saveChecklist();
+      updateProgress();
+    }
+  });
+
+  // ปุ่ม role="checkbox" ต้องรองรับ Space ตามมาตรฐาน
+  document.addEventListener('keydown', function(e){
+    if(e.key === ' ' || e.key === 'Spacebar'){
+      var chk = e.target.closest && e.target.closest('[data-chk]');
+      if(chk){ e.preventDefault(); chk.click(); }
+    }
+  });
+
+  /* ============================================================
+     9. CHECKLIST PERSISTENCE
+     ============================================================ */
+  var CHK_KEY = 'gem:checklist';
+  var chkNodes = Array.prototype.slice.call(document.querySelectorAll('[data-chk]'));
+
+  function updateProgress(){
+    var n = chkNodes.filter(function(c){ return c.getAttribute('aria-checked') === 'true'; }).length;
+    document.getElementById('chk-count').textContent = n;
+    document.getElementById('progress-fill').style.width = (n / chkNodes.length * 100) + '%';
+  }
+
+  function saveChecklist(){
+    var state = {};
+    chkNodes.forEach(function(c){
+      state[c.getAttribute('data-chk')] = c.getAttribute('aria-checked') === 'true';
+    });
+    Store.set(CHK_KEY, JSON.stringify(state));
+  }
+
+  Store.get(CHK_KEY).then(function(raw){
+    if(!raw) return;
+    var state;
+    try { state = JSON.parse(raw); } catch(e){ return; }
+    chkNodes.forEach(function(c){
+      if(state[c.getAttribute('data-chk')]) c.setAttribute('aria-checked','true');
+    });
+    updateProgress();
+  });
+
+  document.getElementById('chk-reset').addEventListener('click', function(){
+    chkNodes.forEach(function(c){ c.setAttribute('aria-checked','false'); });
+    saveChecklist();
+    updateProgress();
+    toast('ล้างเครื่องหมายทั้งหมดแล้ว');
+  });
+
+  /* ============================================================
+     10. IMAGE LAYER — สวิตช์เปิดปิด และจำลักษณะภาพไว้ใช้ทั้งหน่วย
+     ============================================================ */
+  var IMG_KEY = 'gem:imgPrefs';
+  var imgToggle = document.getElementById('img-toggle');
+
+  function applyImgToggle(){
+    var on = imgToggle.checked;
+    document.getElementById('img-fields').hidden  = !on;
+    document.getElementById('img-block').hidden   = !on;
+    document.getElementById('step1-label').hidden = !on;
+    document.getElementById('img-opt').classList.toggle('on', on);
+    if(!on) clearBox(document.getElementById('image-prompt'));
+  }
+
+  function saveImgPrefs(){
+    Store.set(IMG_KEY, JSON.stringify({
+      on: imgToggle.checked,
+      style: val('img-style'),
+      use: val('img-use')
+    }));
+  }
+
+  imgToggle.addEventListener('change', function(){
+    applyImgToggle();
+    saveImgPrefs();
+    var mediaBox = document.getElementById('media-prompt');
+    if(!isEmptyBox(mediaBox)){
+      toast(imgToggle.checked
+        ? 'เปิดชั้นภาพแล้ว กดสร้าง Prompt อีกครั้งเพื่อได้ Prompt ทั้งสองชุด'
+        : 'ปิดชั้นภาพแล้ว กดสร้าง Prompt อีกครั้งเพื่อตัดส่วนรายการภาพออก');
+    }
+  });
+  ['img-style','img-use'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', saveImgPrefs);
+  });
+
+  Store.get(IMG_KEY).then(function(raw){
+    if(raw){
+      try {
+        var p = JSON.parse(raw);
+        if(p.style && IMAGE_STYLE[p.style]) document.getElementById('img-style').value = p.style;
+        if(p.use && IMAGE_USE[p.use])       document.getElementById('img-use').value = p.use;
+        imgToggle.checked = !!p.on;
+      } catch(e){}
+    }
+    applyImgToggle();
+  });
+
+  if(Store.mode === 'memory'){
+    document.getElementById('storage-note').textContent =
+      'เบราว์เซอร์นี้ไม่อนุญาตให้บันทึกข้อมูลในเครื่อง สถานะการตรวจจะหายเมื่อปิดหน้านี้';
+  }
+
+  updateProgress();
+})();
+</script>
+</body>
+</html>
